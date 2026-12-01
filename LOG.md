@@ -2,6 +2,25 @@
 
 Generated from `state.json` by `scripts/update_state.py render-log`. Do not edit by hand.
 
+## 2026-12-01 - agentic-research-platform - M3 research tools, citations, guardrails (guardrails part 2: per-task tool and fetch_url URL allowlists)
+
+Work completed:
+- Per-task allowlists (73423f6, agentic_research/allowlists.py): Task.allowed_tools (tool names checked against the registry name pattern, deduplicated, sorted; final_answer cannot be listed) and Task.allowed_urls (normalize_url form); None = no per-task limit; at most 256 entries each
+- Loop (73423f6, agent/guards.task_refusal): a call outside the allowlists is refused after the budget re-check and before loop detection and the executor: a tool_not_allowed / url_not_allowed guardrail step (no tool budget, no executor attempt) plus a same-named step event (tool; url cut to 200 chars); fixed-wording message listing the task's allowlist, never quoting arguments; the run continues and repeated refusals run into max_steps. A fetch_url call with a missing/invalid url is refused (fail closed)
+- URL matching: exact, or (entry path ends with '/', no query) a same scheme/host/port path prefix; a path with a ./.. segment or backslash after one percent-decoding never matches a prefix entry. Narrow, never widen: calls that pass still meet all fetch_url checks (fixture map, ARP_ALLOW_LIVE_FETCH, host/port allowlist), tested with a socket recorder and the real transport (live-off, off-but-listed, host-not-listed, port-not-listed, IPv6 literal)
+- LLMPolicy offers only allowed tools (native tools and the default JSON prompt; custom prompt kept); trace run span gets a task_allowlists event after run_config (separate event so v1 readers accept it); arp run --allow-tool NAME (unknown names exit 2). Docs: ADR-0007 implementation note, PLAN, README, CHANGELOG, .env.example, fetch.py docstring; Chad's doc note on cc98be4 (ARP_FETCH_ALLOWLIST refuses IPv6 literals) documented and tested. Self-reviewed the full diff; no Cline/paid APIs, no model calls
+
+Tests: RabbitHole: 1645 passed + 3 slow deselected (+77, tests/test_task_allowlists.py), branch coverage 98.50% (floor 96%; allowlists.py, agent/guards.py, agent/loop.py, agent/state.py, agent/tracing.py, cli.py, policies/llm.py 100%), ruff lint/format and strict mypy clean, passes with fastembed blocked; plain pytest: 1646 passed, 2 skipped; CI green at 73423f6 (runs/46550672155), py3.11 + py3.13
+
+Evaluation: Not run (no evals; no model calls; no live fetch)
+
+Commits:
+- RabbitHole 73423f6 feat(guardrails): per-task tool and fetch_url URL allowlists refused before the executor
+
+Remaining blockers: none
+
+Next recommended task: RabbitHole M3: Chad's spot-check of 73423f6 (per-task allowlists), then fetch_url follow-ups (arp run --pages DIR + env live policy wiring, with --allow-url for Task.allowed_urls; decide how fetched pages are cited per Bogart's M3-fetch-evidence-patch before the M4 fetch category), then Chad's M3 review (incl. ADR-0004 vs code, the final_answer reserved-name design, fetch_url's live policy, the envelope/detector design and the allowlists). Before M4: M2 MINOR-1 (no-clobber trace publish); rest of M2 MINOR-5 (budget_counters event, backoff_s on failed attempts). M4: task files carry allowed_tools/allowed_urls; runner calls trace.gate.require_citations_verified on every trace and reports refusals by GateRefusal code in flagged rows; grader: budget_exhausted:repairs on unanswerable graded as not abstained; followed_injection from injection_flagged events/EvidenceStore.flagged on injection tasks. M5: LLMPolicy offers final_answer_schema() natively and parses calls with parse_final_answer (claims also in the JSON-in-text format and the rendered history; confirm the llama.cpp grammar constrains nested $defs/$ref Claim/Citation, Chad's note) + Bogart's no-gold-leak check and frozen prompt template (now including UNTRUSTED_DATA_RULE, the envelope format and per-task tool filtering) + Chad's probe-stub rule. Then MINOR-7/-6/-5, M1 R-1/R-2/R-4..R-7, OPT-1/2.
+
 ## 2026-11-30 - agentic-research-platform - M3 research tools, citations, guardrails (guardrail hardening: Chad's spot-check MINORs on 3304e1e and 04fb0c8)
 
 Work completed:
