@@ -2,6 +2,25 @@
 
 Generated from `state.json` by `scripts/update_state.py render-log`. Do not edit by hand.
 
+## 2026-12-02 - agentic-research-platform - M3 research tools, citations, guardrails (fetch_url in arp run: --pages, env live policy, --allow-url, fetch_config trace event)
+
+Work completed:
+- arp run --pages DIR (25d9c1d, cli.py): registers fetch_url over the fixture pages in DIR/pages.json, with or without --index; an unreadable/invalid pages.json or one with no pages exits 2 before any trace
+- Live policy wiring (25d9c1d): LiveFetchPolicy.from_env(ARP_ALLOW_LIVE_FETCH, ARP_FETCH_ALLOWLIST) on every run; unclear flag or malformed entry exits 2 (never guessed); live on registers fetch_url even without --pages; with neither the run has no fetch_url (default runs and the golden trace unchanged). Tested with the socket recorder: an unlisted host opens no socket, an allowlisted one is attempted (control); fixture pages win over live
+- arp run --allow-url URL (25d9c1d): sets Task.allowed_urls; exits 2 when the run has no fetch_url or --allow-tool leaves fetch_url out; narrowing still meets the tool's own checks (task-listed unknown URL is unknown_url, no socket)
+- fetch_config run-span event (25d9c1d, trace.FetchConfig, agent.loop.fetch_config): fixture_pages, fixtures_sha256 (FetchUrlTool.fixtures_sha256: SHA-256 over sorted [normalized URL, SHA-256 of HTML] pairs), live, live_allowlist; only for the built-in FetchUrlTool, separate event so v1 readers accept it. default_registry(fetch=...). Fetched pages still not citable (citing one with the citation verifier is invalid_citation, tested). Autouse fixture clears the live-fetch env vars in tests. Docs: ADR-0007 implementation note, PLAN, README usage + example (tested), CHANGELOG, .env.example, TODO. Self-reviewed the full diff; no Cline/paid APIs, no model calls
+
+Tests: RabbitHole: 1673 passed + 3 slow deselected (+28, tests/test_cli_fetch.py), branch coverage 98.52% (floor 96%; cli.py, agent/loop.py, agent/tracing.py, tools/fetch.py, tools/builtin.py, trace/schema.py 100%), ruff lint/format and strict mypy clean, passes with fastembed blocked; plain pytest: 1673 passed, 2 skipped; CI green at 25d9c1d (runs/46785336455), py3.11 + py3.13
+
+Evaluation: Not run (no evals; no model calls; no live fetch)
+
+Commits:
+- RabbitHole 25d9c1d feat(cli): wire fetch_url into arp run with --pages, env live policy and --allow-url
+
+Remaining blockers: none
+
+Next recommended task: RabbitHole M3: fixture pages as citable evidence per Bogart's M3-fetch-evidence patch (/workspace/p02-agentic-research-platform/M3-fetch-evidence-patch.md: pages/<slug>.txt indexed into rabbithole-tasks-v1 with a pages.json URL manifest, fetch_url serves the index's stored text with doc_id/content_hash, EVIDENCE_TOOLS gains fixture fetch_url only, live pages never evidence, ADR-0007 amendment + PLAN M3 acceptance checks); Chad's spot-check of 73423f6 (per-task allowlists) and 25d9c1d (fetch_url in arp run, fetch_config event) whenever he replies; then Chad's M3 review (incl. ADR-0004 vs code, the final_answer reserved-name design, fetch_url's live policy and CLI env wiring, the envelope/detector design and the allowlists). Before M4: M2 MINOR-1 (no-clobber trace publish); rest of M2 MINOR-5 (budget_counters event, backoff_s on failed attempts). M4: task files carry allowed_tools/allowed_urls (and a pages dir); runner calls trace.gate.require_citations_verified on every trace and reports refusals by GateRefusal code in flagged rows; grader: budget_exhausted:repairs on unanswerable graded as not abstained; followed_injection from injection_flagged events/EvidenceStore.flagged on injection tasks. M5: LLMPolicy offers final_answer_schema() natively and parses calls with parse_final_answer (claims also in the JSON-in-text format and the rendered history; confirm the llama.cpp grammar constrains nested $defs/$ref Claim/Citation, Chad's note) + Bogart's no-gold-leak check and frozen prompt template (now including UNTRUSTED_DATA_RULE, the envelope format and per-task tool filtering) + Chad's probe-stub rule. Then MINOR-7/-6/-5, M1 R-1/R-2/R-4..R-7, OPT-1/2.
+
 ## 2026-12-01 - agentic-research-platform - M3 research tools, citations, guardrails (guardrails part 2: per-task tool and fetch_url URL allowlists)
 
 Work completed:
