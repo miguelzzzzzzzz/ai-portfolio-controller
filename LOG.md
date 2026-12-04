@@ -2,6 +2,25 @@
 
 Generated from `state.json` by `scripts/update_state.py render-log`. Do not edit by hand.
 
+## 2026-12-04 - agentic-research-platform - M3 research tools, citations, guardrails (closed after Chad's review; review MINOR-1 URL allowlist prefix fix)
+
+Work completed:
+- M3 closed: Chad's M3 review at 46771f7 (2026-12-03) passed with 0 CRITICAL, 0 MAJOR, 5 MINOR, 4 OPTIONAL; state marks M3 done (2026-12-03), review findings M3-MINOR-1..5 and M3-OPT-1..4 recorded; PLAN/README mark M3 done and TODO tracks the follow-ups (31ad8b1)
+- Review MINOR-1 (4841dcd, allowlists.py): a URL prefix entry in Task.allowed_urls matches only when the rest of the path after the entry's path has no '%', ';' or backslash and the URL path has no '.'/'..' segment; before, the path was decoded once and checked for exact dot segments only, so /docs/..;/admin, /docs/%252e%252e/admin and /docs/%2e;/admin matched https://example.org/docs/ (reachable only with ARP_ALLOW_LIVE_FETCH=true on an allowlisted host). Such URLs need an exact entry; a prefix entry with a dot segment in its own path matches only itself
+- Tests (tests/test_task_allowlists.py, +20): the review's probe URLs (..;, .;, %252e%252e, %2e;, %2E%2E) plus encoded '/', any other encoding, path parameters, literal backslash, trailing ../., empty segment and query with %2e%2e; (still allowed), exact entries for such URLs; in-run test that ..;, %252e%252e and %2e; under a live-allowlisted prefix are refused before the tool and never reach the transport. Mutation check: 7 of the new table cases fail against the old matcher. Docs: ADR-0007 amendment note, PLAN.md:374 overclaim fixed, README, CHANGELOG. Self-reviewed the full diff; no Cline/paid APIs, no model calls
+
+Tests: RabbitHole: 1735 passed + 3 slow deselected (+20), branch coverage 98.57% (floor 96%; allowlists.py 100%), ruff lint/format and strict mypy clean, passes with fastembed blocked; plain pytest: 1736 passed, 2 skipped; CI green at 4841dcd (runs/47242327129) and 31ad8b1 (runs/47243169541), py3.11 + py3.13 (GitHub Actions was degraded; the first run queued ~15 min)
+
+Evaluation: Not run (no evals; no model calls; no live fetch)
+
+Commits:
+- RabbitHole 4841dcd fix(allowlists): match a URL prefix entry only when the rest of the path is plain
+- RabbitHole 31ad8b1 docs: close M3 after Chad's review and track the review follow-ups
+
+Remaining blockers: none
+
+Next recommended task: Before M4 starts (Chad's M3 review): MINOR-2 corpus/index fingerprint in CorpusConfig (documents.jsonl digest + index format_version; fetch_config records only the pages.json manifest hash, drop raw-HTML fixtures_sha256; tests: two index builds differ, markup-only HTML edit does not); then MINOR-3 (PLAN M4 agreed rules + trace/gate.py fetch rule: gate refuses fetch_config.live true or fetch_url in the registry without fetch_config; runner refuses launch with ARP_ALLOW_LIVE_FETCH on; graders count url/tool_not_allowed; injection judged on shown text; fingerprint match across a suite); then MINOR-5 (search_corpus checks passages against backend.document(), permanent/backend_inconsistent); M2 MINOR-1 (no-clobber trace publish) also before M4. MINOR-4 (escaper _skippable Mn/Me/Default_Ignorable/U+2800, per-run seed) before M5. Then start M4 (task files with allowed_tools/allowed_urls and tasks/v1/pages.json, graders, runner gate).
+
 ## 2026-12-03 - agentic-research-platform - M3 research tools, citations, guardrails (fixture pages as citable evidence: ADR-0007 amendment, arp pages build, fetch_url serves indexed text with doc_id)
 
 Work completed:
