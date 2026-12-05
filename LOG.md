@@ -2,6 +2,24 @@
 
 Generated from `state.json` by `scripts/update_state.py render-log`. Do not edit by hand.
 
+## 2026-12-05 - agentic-research-platform - M3 review follow-ups before M4 (MINOR-2 corpus and page fingerprints)
+
+Work completed:
+- Review MINOR-2 (589bc43): run_config.corpus gains index_fingerprint + index_format_version; RagEngineBackend.index_fingerprint = SHA-256 over the format version and the SHA-256 of the exact index.json and documents.jsonl bytes, read before and after loading (an index edited mid-load, or without documents.jsonl, is refused); arp trace show prints 'index v2 <12 hex>'
+- fetch_config records pages_sha256 (FetchUrlTool.pages_sha256: sorted [normalized URL, doc_id or null, title, SHA-256 of served text] per fixture page) instead of the raw-HTML fixtures_sha256 (removed from the tool; FetchConfig still reads legacy traces, exactly one of the two). Deliberately a resolved-map digest rather than the pages.json bytes: file names/whitespace do not change what is served, while an unbound page's text does and the raw manifest would not pin it (ADR-0007 note)
+- Tests (+17): fingerprint formula; two builds of one corpus from different folders (lexical/hybrid) share it; one extra document (Chad's probe), a one-char edit and other chunking change it; mid-load edit and missing documents.jsonl refused; arp run records the loaded index's fingerprint; markup-only page edit rebuilt via build_page_documents keeps both digests, a text edit changes both; pages_sha256 unit cases; schema rules and legacy read; trace show line. Mutation checks: hashing documents only, hashing raw HTML, or dropping the re-read each fail tests. Docs: ADR-0007 note, PLAN M3, README, CHANGELOG, TODO. Self-reviewed the full diff; no Cline/paid APIs, no model calls
+
+Tests: RabbitHole: 1752 passed + 3 slow deselected (+17), branch coverage 98.58% (floor 96%; rag_engine.py, fetch.py, schema.py 100%), ruff lint/format and strict mypy clean, passes with fastembed blocked; plain pytest: 1753 passed, 2 skipped; CI green at 589bc43 (runs/47459327372), py3.11 + py3.13
+
+Evaluation: Not run (no evals; no model calls; no live fetch)
+
+Commits:
+- RabbitHole 589bc43 feat(trace): pin the index and the served fixture pages with fingerprints
+
+Remaining blockers: none
+
+Next recommended task: MINOR-5 (search_corpus checks each passage against backend.document(): slice equals text, content_hash matches; mismatch permanent/backend_inconsistent, never evidence; drifting-backend test); then MINOR-3 (apply Bogart's M4-plan-rules-patch with fingerprint = run_config.corpus.index_fingerprint and pages hash = fetch_config.pages_sha256, gate corpus_mismatch); M2 MINOR-1 (no-clobber trace publish) before M4; MINOR-4 before M5. M4 to-do: task schema test checks every fixture URL a task needs passes that task's allowed_urls. Then start M4.
+
 ## 2026-12-04 - agentic-research-platform - M3 research tools, citations, guardrails (closed after Chad's review; review MINOR-1 URL allowlist prefix fix)
 
 Work completed:
