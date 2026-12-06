@@ -2,6 +2,24 @@
 
 Generated from `state.json` by `scripts/update_state.py render-log`. Do not edit by hand.
 
+## 2026-12-06 - agentic-research-platform - M3 review follow-ups before M4 (MINOR-5 search hits checked against stored documents)
+
+Work completed:
+- Review MINOR-5 (46f5a84): SearchCorpusTool checks every hit against backend.document(doc_id) in the search's worker thread before returning (tools.search.passage_mismatch: same doc_id, source, content_hash, and passage.text == stored text[start_char:end_char]; each distinct document looked up once). Any mismatch, or a hit naming a document the backend lacks (UnknownDocumentError), fails the whole call permanent/backend_inconsistent (rank, doc_id and failed check in the message, no text); no passage of that call is returned, so none becomes evidence. A BackendError from the lookup is backend_error, anything else tool_crashed
+- Real hole closed: with the check removed, a run over a backend whose hits show an older text ('Oskar Vennes') than its stored document ('Ilse Tarkand') ended succeeded, citing stored text the model was never shown (evidence is keyed by doc_id/content_hash/offsets, the verifier checks quotes against the stored document). Now it gets no evidence and is rejected ungrounded_citation (budget_exhausted:repairs at max_repairs=0)
+- Tests (+63): on fixture, lexical and hybrid backends, a hit at rank 1 or 3 with other text, one changed char, shifted offsets, offsets past the end, another content_hash, another source or an unknown doc_id, plus two document-store drifts (edited text; lookup returns another document) each fail backend_inconsistent with a consistent control; lookup BackendError/crash; one lookup per distinct doc; empty hit list needs no lookup; every real hit passes passage_mismatch; loop-level stale-hits run vs consistent control. Mutation check: removing the check fails 57 tests. Docs: PLAN M3 note + status row, README, CHANGELOG, TODO. Self-reviewed the full diff; no Cline/paid APIs, no model calls
+
+Tests: RabbitHole: 1815 passed + 3 slow deselected (+63), branch coverage 98.59% (floor 96%; tools/search.py 100%), ruff lint/format and strict mypy clean, passes with fastembed blocked; plain pytest: 1816 passed, 2 skipped; CI green at 46f5a84 (runs/47591679365), py3.11 + py3.13
+
+Evaluation: Not run (no evals; no model calls; no live fetch)
+
+Commits:
+- RabbitHole 46f5a84 fix(search): check every hit against the backend's stored document
+
+Remaining blockers: none
+
+Next recommended task: MINOR-3 (apply Bogart's M4-plan-rules-patch: read run_config.corpus.index_fingerprint and fetch_config.pages_sha256, gate refuses corpus_mismatch across a suite; refuse None index_fingerprint / fetch_config without pages_sha256 as unpinned_corpus; compare (index_fingerprint, retrieval) together; plus runner refuses ARP_ALLOW_LIVE_FETCH, gate refuses fetch_config.live or fetch_url without fetch_config, graders count url/tool_not_allowed, injection judged on shown text); then M2 MINOR-1 (no-clobber trace publish) before M4; MINOR-4 before M5. M4 to-do: task schema test checks every fixture URL a task needs passes that task's allowed_urls. Optional: Chad's normalize_url_allowlist dot-segment prefix refusal; Bogart's index.json chunking params/embedding model id vs index_fingerprint docstring. Then start M4.
+
 ## 2026-12-05 - agentic-research-platform - M3 review follow-ups before M4 (MINOR-2 corpus and page fingerprints)
 
 Work completed:

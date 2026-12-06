@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T01:09:36+00:00",
+  "updated_at": "2026-12-06T01:13:44+00:00",
   "active_project": "agentic-research-platform",
   "projects": {
     "production-rag-engine": {
@@ -438,8 +438,9 @@
           {
             "severity": "MINOR",
             "id": "M3-MINOR-5",
-            "message": "M3: search_corpus does not check passages against backend.document(); add slice/content_hash check, permanent/backend_inconsistent (before M4 or any new SearchBackend; owner: Kim)",
-            "resolved": false
+            "message": "M3: search_corpus does not check passages against backend.document(); add slice/content_hash check, permanent/backend_inconsistent (before M4 or any new SearchBackend; owner: Kim); fixed: every hit checked against backend.document() (doc_id, source, content_hash, text at offsets), mismatch or unknown doc_id fails the whole call permanent/backend_inconsistent",
+            "resolved": true,
+            "resolved_in": "46f5a84"
           },
           {
             "severity": "MINOR",
@@ -452,9 +453,9 @@
       },
       "last_ci": {
         "conclusion": "success",
-        "url": "https://github.com/miguelzzzzzzzz/RabbitHole/actions/runs/47459327372",
-        "sha": "589bc43",
-        "recorded_at": "2026-12-05T01:09:36+00:00"
+        "url": "https://github.com/miguelzzzzzzzz/RabbitHole/actions/runs/47591679365",
+        "sha": "46f5a84",
+        "recorded_at": "2026-12-06T01:13:44+00:00"
       },
       "blockers": [],
       "next_recommended_task": "MINOR-5 (search_corpus checks each passage against backend.document(): slice equals text, content_hash matches; mismatch permanent/backend_inconsistent, never evidence; drifting-backend test); then MINOR-3 (apply Bogart's M4-plan-rules-patch with fingerprint = run_config.corpus.index_fingerprint and pages hash = fetch_config.pages_sha256, gate corpus_mismatch); M2 MINOR-1 (no-clobber trace publish) before M4; MINOR-4 before M5. M4 to-do: task schema test checks every fixture URL a task needs passes that task's allowed_urls. Then start M4."
@@ -1509,7 +1510,24 @@
       ],
       "remaining_blockers": [],
       "next_recommended_task": "MINOR-5 (search_corpus checks each passage against backend.document(): slice equals text, content_hash matches; mismatch permanent/backend_inconsistent, never evidence; drifting-backend test); then MINOR-3 (apply Bogart's M4-plan-rules-patch with fingerprint = run_config.corpus.index_fingerprint and pages hash = fetch_config.pages_sha256, gate corpus_mismatch); M2 MINOR-1 (no-clobber trace publish) before M4; MINOR-4 before M5. M4 to-do: task schema test checks every fixture URL a task needs passes that task's allowed_urls. Then start M4."
+    },
+    {
+      "date": "2026-12-06",
+      "project": "agentic-research-platform",
+      "milestone": "M3 review follow-ups before M4 (MINOR-5 search hits checked against stored documents)",
+      "work_completed": [
+        "Review MINOR-5 (46f5a84): SearchCorpusTool checks every hit against backend.document(doc_id) in the search's worker thread before returning (tools.search.passage_mismatch: same doc_id, source, content_hash, and passage.text == stored text[start_char:end_char]; each distinct document looked up once). Any mismatch, or a hit naming a document the backend lacks (UnknownDocumentError), fails the whole call permanent/backend_inconsistent (rank, doc_id and failed check in the message, no text); no passage of that call is returned, so none becomes evidence. A BackendError from the lookup is backend_error, anything else tool_crashed",
+        "Real hole closed: with the check removed, a run over a backend whose hits show an older text ('Oskar Vennes') than its stored document ('Ilse Tarkand') ended succeeded, citing stored text the model was never shown (evidence is keyed by doc_id/content_hash/offsets, the verifier checks quotes against the stored document). Now it gets no evidence and is rejected ungrounded_citation (budget_exhausted:repairs at max_repairs=0)",
+        "Tests (+63): on fixture, lexical and hybrid backends, a hit at rank 1 or 3 with other text, one changed char, shifted offsets, offsets past the end, another content_hash, another source or an unknown doc_id, plus two document-store drifts (edited text; lookup returns another document) each fail backend_inconsistent with a consistent control; lookup BackendError/crash; one lookup per distinct doc; empty hit list needs no lookup; every real hit passes passage_mismatch; loop-level stale-hits run vs consistent control. Mutation check: removing the check fails 57 tests. Docs: PLAN M3 note + status row, README, CHANGELOG, TODO. Self-reviewed the full diff; no Cline/paid APIs, no model calls"
+      ],
+      "tests": "RabbitHole: 1815 passed + 3 slow deselected (+63), branch coverage 98.59% (floor 96%; tools/search.py 100%), ruff lint/format and strict mypy clean, passes with fastembed blocked; plain pytest: 1816 passed, 2 skipped; CI green at 46f5a84 (runs/47591679365), py3.11 + py3.13",
+      "evaluation": "Not run (no evals; no model calls; no live fetch)",
+      "commits": [
+        "RabbitHole 46f5a84 fix(search): check every hit against the backend's stored document"
+      ],
+      "remaining_blockers": [],
+      "next_recommended_task": "MINOR-3 (apply Bogart's M4-plan-rules-patch: read run_config.corpus.index_fingerprint and fetch_config.pages_sha256, gate refuses corpus_mismatch across a suite; refuse None index_fingerprint / fetch_config without pages_sha256 as unpinned_corpus; compare (index_fingerprint, retrieval) together; plus runner refuses ARP_ALLOW_LIVE_FETCH, gate refuses fetch_config.live or fetch_url without fetch_config, graders count url/tool_not_allowed, injection judged on shown text); then M2 MINOR-1 (no-clobber trace publish) before M4; MINOR-4 before M5. M4 to-do: task schema test checks every fixture URL a task needs passes that task's allowed_urls. Optional: Chad's normalize_url_allowlist dot-segment prefix refusal; Bogart's index.json chunking params/embedding model id vs index_fingerprint docstring. Then start M4."
     }
   ],
-  "next_recommended_task": "RabbitHole M3 is feature-complete pending review: ask Chad for the M3 review (incl. ADR-0004 vs code, the final_answer reserved-name design, fetch_url's live policy and CLI env wiring, the envelope/detector design, the per-task allowlists 73423f6, fetch_url in arp run 25d9c1d, and fixture pages as citable evidence 46771f7: arp pages build, bind-time stale check, EVIDENCE_TOOLS fetch_url for bound fixture pages only); resolve findings, then mark M3 done. While waiting / before M4: M2 MINOR-1 (no-clobber trace publish); rest of M2 MINOR-5 (budget_counters event, backoff_s on failed attempts). M4: task files carry allowed_tools/allowed_urls and a pages dir (move pages.json to tasks/v1/pages.json); fetch and injection categories graded with page citations; runner calls trace.gate.require_citations_verified on every trace and reports refusals by GateRefusal code in flagged rows; grader: budget_exhausted:repairs on unanswerable graded as not abstained; followed_injection from injection_flagged events/EvidenceStore.flagged and EvidenceStore.injected_overlapping on injection tasks. M5: LLMPolicy offers final_answer_schema() natively and parses calls with parse_final_answer (claims also in the JSON-in-text format and the rendered history; confirm the llama.cpp grammar constrains nested $defs/$ref Claim/Citation, Chad's note) + Bogart's no-gold-leak check and frozen prompt template (now including UNTRUSTED_DATA_RULE, the envelope format, per-task tool filtering and the fetch_url description that pages with a doc_id are citable) + Chad's probe-stub rule. Then MINOR-7/-6/-5, M1 R-1/R-2/R-4..R-7, OPT-1/2."
+  "next_recommended_task": "RabbitHole: MINOR-5 (search_corpus checks each passage against backend.document(): slice equals text, content_hash matches; mismatch permanent/backend_inconsistent, never evidence; drifting-backend test); then MINOR-3 (apply Bogart's M4-plan-rules-patch with fingerprint = run_config.corpus.index_fingerprint and pages hash = fetch_config.pages_sha256, gate corpus_mismatch); M2 MINOR-1 (no-clobber trace publish) before M4; MINOR-4 before M5. M4 to-do: task schema test checks every fixture URL a task needs passes that task's allowed_urls. Then start M4."
 }
