@@ -2,6 +2,24 @@
 
 Generated from `state.json` by `scripts/update_state.py render-log`. Do not edit by hand.
 
+## 2026-12-07 - agentic-research-platform - M3 review follow-ups before M4 (Chad's note on 589bc43: index fingerprint covers every index file)
+
+Work completed:
+- Chad's note on 589bc43 (e59f1ab): index_fingerprint now covers all seven files CitationNeeded reads from a format-2 index (backends.rag_engine.INDEX_FILES: index.json, documents.jsonl, dense/manifest.json, dense/chunks.jsonl, dense/vectors.npy, lexical/chunks.jsonl, lexical/bm25.json), each hashed streaming before and after the load; index_fingerprint(format_version, digests) refuses a digest map naming any other set of files; an index missing any file is refused before CitationNeeded loads it, and an edit to any file mid-load is refused
+- Real hole closed: the fixture corpus chunked at 36 and 40 tokens gives 14 chunks each with byte-identical index.json, documents.jsonl, dense/manifest.json and lexical/bm25.json, so the old two-file digest gave both one fingerprint while passages, vectors and BM25 postings differed; the M4 suite check would have treated them as one corpus. Now they differ. Two-file fingerprints in traces from 2026-12-05/06 never match new ones (treated as another corpus, the safe outcome)
+- Tests (+28): INDEX_FILES equals the files a built index holds; formula, and each file's digest changes it; a missing or extra name refused; a byte change in each of the 7 files that still loads changes it (JSON/JSONL reformatted, one vector bit flipped); chunk size 36 vs 40 (same 14 chunks, four files identical) differ; each of the 6 non-manifest files missing is refused before load; a mid-load edit to each of the 7 files refused. Mutation check: hashing only index.json + documents.jsonl fails 12 tests. Docs: ADR-0007 note, PLAN M3, README, CHANGELOG, TODO, CorpusConfig docstring (also addresses Bogart's index_fingerprint docstring note). Self-reviewed the full diff; no Cline/paid APIs, no model calls
+
+Tests: RabbitHole: 1843 passed + 3 slow deselected (+28), branch coverage 98.59% (floor 96%; backends/rag_engine.py 100%), ruff lint/format and strict mypy clean, passes with fastembed blocked; plain pytest: 1844 passed, 2 skipped; CI green at e59f1ab (runs/47726013019), py3.11 + py3.13
+
+Evaluation: Not run (no evals; no model calls; no live fetch)
+
+Commits:
+- RabbitHole e59f1ab fix(trace): fingerprint every file of the index, not just its manifest and documents
+
+Remaining blockers: none
+
+Next recommended task: MINOR-3 (apply Bogart's M4-plan-rules-patch: read run_config.corpus.index_fingerprint and fetch_config.pages_sha256, gate refuses corpus_mismatch across a suite; refuse None index_fingerprint / fetch_config without pages_sha256 as unpinned_corpus; compare (index_fingerprint, index_format_version, retrieval) together; plus runner refuses ARP_ALLOW_LIVE_FETCH, gate refuses fetch_config.live or fetch_url without fetch_config, graders count url/tool_not_allowed, injection judged on shown text); then M2 MINOR-1 (no-clobber trace publish) before M4; MINOR-4 before M5. M4 to-do: task schema test checks every fixture URL a task needs passes that task's allowed_urls. Optional: Chad's normalize_url_allowlist dot-segment prefix refusal. Then start M4.
+
 ## 2026-12-06 - agentic-research-platform - M3 review follow-ups before M4 (MINOR-5 search hits checked against stored documents)
 
 Work completed:
