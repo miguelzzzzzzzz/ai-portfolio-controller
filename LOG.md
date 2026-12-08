@@ -2,6 +2,24 @@
 
 Generated from `state.json` by `scripts/update_state.py render-log`. Do not edit by hand.
 
+## 2026-12-08 - agentic-research-platform - M3 review follow-ups before M4 (MINOR-3 corpus part: suite gate on corpus pins)
+
+Work completed:
+- Review MINOR-3 corpus part (a9351fd): run_config.corpus records index_fingerprint_scheme (2 = all seven INDEX_FILES) and index_file_sha256 (the per-file digests); CorpusConfig refuses a scheme without a fingerprint, digests without scheme 2, scheme 2 without digests or naming other files, and a fingerprint the digests and format version do not give. INDEX_FILES/index_fingerprint moved to backends.index_pin (no CitationNeeded import; re-exported by backends.rag_engine)
+- trace.gate gains CorpusPin, corpus_pin, require_same_corpus, require_suite_member(trace, expected) and require_cross_mode: unpinned_corpus for no corpus, no fingerprint, a missing or other scheme (2026-12-05 to 12-07 traces cannot say whether they hashed two files or seven), or legacy fixtures_sha256-only / duplicate / invalid fetch_config; live_fetch for fetch_config.live; corpus_mismatch when corpus id, retrieval, format version, scheme, fingerprint (naming the index files whose digests differ) or pages_sha256 differs from the runner's own pin; cross-mode table columns may differ only in retrieval. Without it two unpinned traces would match as None == None
+- Tests (+40, tests/test_corpus_pin.py, real arp run --provider oracle traces over hashing-embedder indexes): backend digests/scheme; lexical and hybrid runs record them and pass require_suite_member; --pages pins pages; CorpusConfig round-trip + 9 inconsistent shapes; each unpinned_corpus case and live_fetch from a real live-fetch run; corpus_mismatch for one extra document (Chad's MINOR-2 probe), chunk size 36 vs 40 (names exactly dense/chunks.jsonl, dense/vectors.npy, lexical/chunks.jsonl), another retrieval mode, other or missing pages; a 3-trace suite refuses only the odd one; accept-all refused not_citations_verified first; cross-mode tables. Mutation checks: dropping the pages comparison, digest consistency, live or missing-fingerprint check each fail tests. Docs: PLAN M3 note + M4 Verifier gate/Tests, ADR-0007 note, README, CHANGELOG, TODO. Self-reviewed the full diff; no Cline/paid APIs, no model calls
+
+Tests: RabbitHole: 1883 passed + 3 slow deselected (+40), branch coverage 98.63% (floor 96%; trace/gate.py, trace/schema.py, backends/index_pin.py, backends/rag_engine.py 100%), ruff lint/format and strict mypy clean, passes with fastembed blocked; plain pytest: 1884 passed, 2 skipped; CI green at a9351fd (runs/47960496580), py3.11 + py3.13
+
+Evaluation: Not run (no evals; no model calls; no live fetch)
+
+Commits:
+- RabbitHole a9351fd feat(trace): refuse unpinned and mismatched corpora in the suite gate
+
+Remaining blockers: none
+
+Next recommended task: RabbitHole: rest of MINOR-3 (gate refuses fetch_url in the registry with no fetch_config, which needs the registry's tool names in run_config; pin rag_engine.__version__ + installed CitationNeeded commit in CorpusPin; runner-side items land with M4: arp eval refuses ARP_ALLOW_LIVE_FETCH and custom-tokenizer indexes, graders count url/tool_not_allowed, injection judged on shown text); then M2 MINOR-1 (no-clobber trace publish) before M4; MINOR-4 before M5. M4 to-do: task schema test checks every fixture URL a task needs passes that task's allowed_urls. Optional: Chad's normalize_url_allowlist dot-segment prefix refusal. Then start M4.
+
 ## 2026-12-07 - agentic-research-platform - M3 review follow-ups before M4 (Chad's note on 589bc43: index fingerprint covers every index file)
 
 Work completed:
