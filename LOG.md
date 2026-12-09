@@ -2,6 +2,24 @@
 
 Generated from `state.json` by `scripts/update_state.py render-log`. Do not edit by hand.
 
+## 2026-12-09 - agentic-research-platform - M3 review follow-ups before M4 (MINOR-3 b: fetch_url without fetch_config)
+
+Work completed:
+- Review MINOR-3 (b) (688a311): every AgentLoop.run_traced run span gets a tool_registry event at 0 s (after run_config/task_allowlists, before fetch_config): ToolRegistryConfig, the sorted names of every registered tool (task allowlist does not narrow it; separate event so v1 readers still accept the trace; name pattern = registry TOOL_NAME_PATTERN)
+- trace.gate.corpus_pin: new GateRefusal no_fetch_config when tool_registry has fetch_url but the trace has no fetch_config. Real hole: fetch_config is only written for the built-in FetchUrlTool, so a wrapped fetch_url (same output model, accepted by the loop) served fixture pages no digest pinned and the trace pinned as 'no pages', matching a suite without fetch_url. unpinned_corpus for no tool_registry (every trace before 2026-12-09), two, or an invalid one, and for a fetch_config whose registry has no fetch_url
+- Tests (+8): loop records every registered tool sorted even when the task allowlist narrows them; ToolRegistryConfig refuses unsorted/duplicate/malformed names and extra keys; arp run with and without --pages records the matching registry and passes the gate; a real loop run with a wrapped fetch_url (fetches a fixture page, no fetch_config) refused no_fetch_config while the same run without it pins like the backend; dropped fetch_config refused against every expected pin; no tool_registry (with/without fetch_url), fetch_config without fetch_url, duplicate/invalid tool_registry are unpinned_corpus; event-order assertions and two-step golden trace updated. Mutation checks: dropping each of the 3 gate checks, the sorted validator, or omitting fetch_url from the recorded names each fail tests. Docs: gate docstring, PLAN M3 note + M4 corpus pin, ADR-0007 note, README, CHANGELOG, TODO. Self-reviewed the full diff; no Cline/paid APIs, no model calls
+
+Tests: RabbitHole: 1891 passed + 3 slow deselected (+8), branch coverage 98.64% (floor 96%; trace/gate.py, trace/schema.py, agent/loop.py, agent/tracing.py 100%), ruff lint/format and strict mypy clean, passes with fastembed blocked; plain pytest: 1892 passed, 2 skipped; CI green at 688a311 (runs/48202447972), py3.11 + py3.13
+
+Evaluation: Not run (no evals; no model calls; no live fetch)
+
+Commits:
+- RabbitHole 688a311 feat(trace): refuse a fetch_url run that recorded no fetch_config
+
+Remaining blockers: none
+
+Next recommended task: RabbitHole: rest of MINOR-3 (pin rag_engine.__version__ + installed CitationNeeded commit in CorpusPin, with unpinned_corpus for a None commit and corpus_mismatch for a version/commit mismatch; runner-side items land with M4: arp eval refuses ARP_ALLOW_LIVE_FETCH and custom-tokenizer indexes, graders count url/tool_not_allowed, injection judged on shown text); then M2 MINOR-1 (no-clobber trace publish) before M4; MINOR-4 before M5. M4 to-do: task schema test checks every fixture URL a task needs passes that task's allowed_urls; the runner applies require_suite_member (now incl. no_fetch_config). Optional: Chad's normalize_url_allowlist dot-segment prefix refusal. Then start M4.
+
 ## 2026-12-08 - agentic-research-platform - M3 review follow-ups before M4 (MINOR-3 corpus part: suite gate on corpus pins)
 
 Work completed:
