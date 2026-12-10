@@ -2,6 +2,24 @@
 
 Generated from `state.json` by `scripts/update_state.py render-log`. Do not edit by hand.
 
+## 2026-12-10 - agentic-research-platform - M3 review follow-ups before M4 (MINOR-3 engine part: CitationNeeded version and commit in the corpus pin)
+
+Work completed:
+- Review MINOR-3 engine part (4ea5b3b): RagEngineBackend reports engine_version (rag_engine.__version__) and engine_commit (backends.rag_engine.installed_engine_commit: vcs_info.commit_id from the installed production-rag-engine PEP 610 direct_url.json; None for no record, editable/local dir_info, non-git VCS, malformed record/commit, or a distribution whose rag_engine/__init__.py is not the imported module, e.g. a PYTHONPATH checkout shadowing it). arp run records both in run_config.corpus; CorpusConfig refuses a commit without a version, an empty version, and a commit that is not 40/64 lowercase hex. The index fingerprint pins index bytes but not the query tokenizer / query-time embedder code
+- trace.gate.CorpusPin gains engine_version/engine_commit: corpus_pin refuses unpinned_corpus for no commit (every trace before 2026-12-10, or an install with unknown commit); require_same_corpus/require_suite_member and require_cross_mode refuse corpus_mismatch for another CitationNeeded version or commit (message names it)
+- Tests (+28, tests/test_engine_pin.py): backend version 1.0.0 and commit == the one uv.lock pins for @v1.0.0 (b8015f3); lexical/hybrid arp run traces record both and pass the suite gate; installed_engine_commit over real .dist-info dirs (SHA-1 and SHA-256 commits; None for 10 bad/unknown shapes, a shadowed module, a missing distribution); CorpusConfig round-trip/older traces/5 malformed shapes; a real run with an unknown commit and an edited pre-2026-12-10 trace are unpinned_corpus; a real run with another commit over the same index is corpus_mismatch naming only the commit; other version mismatch; cross-mode columns must share the engine. Mutation checks: dropping each of the 7 new checks/recordings fails tests. Docs: rag_engine/gate/schema docstrings, PLAN M3 note + M4 corpus pin, ADR-0007 note, README, CHANGELOG, TODO. Self-reviewed the full diff; no Cline/paid APIs, no model calls
+
+Tests: RabbitHole: 1919 passed + 3 slow deselected (+28), branch coverage 98.65% (floor 96%; backends/rag_engine.py, trace/gate.py, trace/schema.py, cli.py 100%), ruff lint/format and strict mypy clean, passes with fastembed blocked (1919 passed); plain pytest: 1920 passed, 2 skipped; CI green at 4ea5b3b (runs/48445190229), py3.11 + py3.13
+
+Evaluation: Not run (no evals; no model calls; no live fetch)
+
+Commits:
+- RabbitHole 4ea5b3b feat(trace): pin the CitationNeeded version and installed commit in the corpus pin
+
+Remaining blockers: none
+
+Next recommended task: RabbitHole: rest of MINOR-3, runner-side items that land with M4 (arp eval refuses ARP_ALLOW_LIVE_FETCH at launch and custom-tokenizer indexes; graders count url_not_allowed/tool_not_allowed per task; followed_injection/cited_injected_range judged on shown text; the runner applies require_suite_member with its own CorpusPin incl. engine version/commit); first M2 MINOR-1 (no-clobber trace publish) before M4; MINOR-4 before M5. M4 to-do: task schema test checks every fixture URL a task needs passes that task's allowed_urls. Optional: Chad's normalize_url_allowlist dot-segment prefix refusal. Then start M4.
+
 ## 2026-12-09 - agentic-research-platform - M3 review follow-ups before M4 (MINOR-3 b: fetch_url without fetch_config)
 
 Work completed:

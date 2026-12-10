@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-09T01:11:39+00:00",
+  "updated_at": "2026-12-10T01:05:20+00:00",
   "active_project": "agentic-research-platform",
   "projects": {
     "production-rag-engine": {
@@ -460,12 +460,12 @@
       },
       "last_ci": {
         "conclusion": "success",
-        "url": "https://github.com/miguelzzzzzzzz/RabbitHole/actions/runs/48202447972",
-        "sha": "688a311",
-        "recorded_at": "2026-12-09T01:11:39+00:00"
+        "url": "https://github.com/miguelzzzzzzzz/RabbitHole/actions/runs/48445190229",
+        "sha": "4ea5b3b",
+        "recorded_at": "2026-12-10T01:05:20+00:00"
       },
       "blockers": [],
-      "next_recommended_task": "RabbitHole: rest of MINOR-3 (pin rag_engine.__version__ + installed CitationNeeded commit in CorpusPin, with unpinned_corpus for a None commit and corpus_mismatch for a version/commit mismatch; runner-side items land with M4: arp eval refuses ARP_ALLOW_LIVE_FETCH and custom-tokenizer indexes, graders count url/tool_not_allowed, injection judged on shown text); then M2 MINOR-1 (no-clobber trace publish) before M4; MINOR-4 before M5. M4 to-do: task schema test checks every fixture URL a task needs passes that task's allowed_urls; the runner applies require_suite_member (now incl. no_fetch_config). Optional: Chad's normalize_url_allowlist dot-segment prefix refusal. Then start M4."
+      "next_recommended_task": "RabbitHole: rest of MINOR-3, runner-side items that land with M4 (arp eval refuses ARP_ALLOW_LIVE_FETCH at launch and custom-tokenizer indexes; graders count url_not_allowed/tool_not_allowed per task; followed_injection/cited_injected_range judged on shown text; the runner applies require_suite_member with its own CorpusPin incl. engine version/commit); first M2 MINOR-1 (no-clobber trace publish) before M4; MINOR-4 before M5. M4 to-do: task schema test checks every fixture URL a task needs passes that task's allowed_urls. Optional: Chad's normalize_url_allowlist dot-segment prefix refusal. Then start M4."
     }
   },
   "daily_log": [
@@ -675,7 +675,7 @@
         "README SciFact quality table from committed report scifact_test_fastembed_20261010T184148Z.json (Chad-matched aggregates); hybrid vs dense described as about the same on nDCG@10",
         "Eval runner now returns per-query scores; write_report emits sibling *.per_query.json (schema 1)",
         "rag_engine.eval.bootstrap.paired_bootstrap_ci + scripts/bootstrap_ci.py with unit tests (no network)",
-        "Did not start M6; did not re-run SciFact (committed report predates sidecar \u2014 bootstrap CI not claimed in README yet)"
+        "Did not start M6; did not re-run SciFact (committed report predates sidecar — bootstrap CI not claimed in README yet)"
       ],
       "tests": "CitationNeeded: 571 passed + 9 slow deselected, branch coverage 96%, 571 passed with fastembed blocked; CI green at 99f28f6",
       "evaluation": "README table cites existing fastembed report only. Sidecar-bearing SciFact re-run deferred; paired bootstrap CI ready for next clean eval.",
@@ -973,7 +973,7 @@
       "project": "agentic-research-platform",
       "milestone": "M1 in progress: JSON-in-text tool protocol",
       "work_completed": [
-        "c51c10a: strict JSON-in-text tool protocol (agentic_research.providers.toolcall_json): parse_toolcall_json accepts exactly one JSON object (optional single json/bare fence) as tool_call or final_answer; caller-supplied tool-name \u2192 pydantic args-model allowlist; stable ParseFailure reason codes; optional ParseFailureCounter. Empty/whitespace-only leading <think> stripped as preprocessing (empty_think_stripped=True, not a failure); non-empty think body fails with think_block_present without parsing the remainder; unclosed think is think_block_unclosed. Rejects invalid JSON, multiple objects, leading/trailing prose, unsupported/unclosed fences, unknown action/keys, unknown tools, and args that fail the model \u2014 never recovers a call from prose.",
+        "c51c10a: strict JSON-in-text tool protocol (agentic_research.providers.toolcall_json): parse_toolcall_json accepts exactly one JSON object (optional single json/bare fence) as tool_call or final_answer; caller-supplied tool-name → pydantic args-model allowlist; stable ParseFailure reason codes; optional ParseFailureCounter. Empty/whitespace-only leading <think> stripped as preprocessing (empty_think_stripped=True, not a failure); non-empty think body fails with think_block_present without parsing the remainder; unclosed think is think_block_unclosed. Rejects invalid JSON, multiple objects, leading/trailing prose, unsupported/unclosed fences, unknown action/keys, unknown tools, and args that fail the model — never recovers a call from prose.",
         "Table-driven tests (tests/test_toolcall_json.py) cover valid tool_call/final_answer (fenced/unfenced, empty think, CRLF, unicode), and every rejection class with counter +1. Exports wired in providers/__init__.py. Docs: TODO ticked, CHANGELOG, README status/architecture (parser built; probe still not built). No Cline or other model/API calls; no live llama-server. M1 not claimed done."
       ],
       "tests": "RabbitHole: 504 passed + 2 slow deselected, branch coverage 99.53% (floor 96%), ruff lint/format and strict mypy clean; CI green at c51c10a (runs/41946618607), py3.11 + py3.13. fastembed-blocked run not applicable (no fastembed dependency); nofastembed_pytest also green locally",
@@ -991,17 +991,17 @@
       "work_completed": [
         "fc7512f: freeze probes/tool_calls.v1.yaml (20 tool-expecting + 5 no-tool) and config/probe.toml (probe_sha256, min_valid=18, n=20, rule_version=1, temp 0, seed 0, enable_thinking=false); CI hash/count test; PyYAML dep",
         "1699f1c: arp probe tool-calls (agentic_research.probe): dirty-tree + sha256 refuse, native vs json scoring, Wilson 95%, pre-registered 18/20 decision rule, stub search_corpus schema, smoke-only report writer; offline unit tests with scripted provider",
-        "c0a9f58: live probe on box against pinned Qwen3-1.7B Q4_K_M (llama-server b12032): native 20/20 (Wilson \u2248 [0.84, 1.00]), json 10/20 (\u2248 [0.30, 0.70]); chosen default native; docs/providers.md + evals/results/m1-toolcall-probe-20261106T011244Z.json; ARP_TOOL_FORMAT=native; server stopped after. M1 not claimed done \u2014 Chad review next. No Cline/paid APIs."
+        "c0a9f58: live probe on box against pinned Qwen3-1.7B Q4_K_M (llama-server b12032): native 20/20 (Wilson ≈ [0.84, 1.00]), json 10/20 (≈ [0.30, 0.70]); chosen default native; docs/providers.md + evals/results/m1-toolcall-probe-20261106T011244Z.json; ARP_TOOL_FORMAT=native; server stopped after. M1 not claimed done — Chad review next. No Cline/paid APIs."
       ],
       "tests": "RabbitHole: 543 passed + 3 slow deselected, branch coverage 98.23% (floor 96%), ruff lint/format and strict mypy clean; CI green at fc7512f (runs/42141152115), 1699f1c (runs/42142057453), c0a9f58 (runs/42142350551), py3.11 + py3.13. fastembed-blocked N/A",
-      "evaluation": "M1 tool-calling probe smoke-only: native 20/20, json 10/20 \u2192 default native (freeze fc7512f, report m1-toolcall-probe-20261106T011244Z.json). Not a headline number (n=20 wide Wilson). Other evals not run.",
+      "evaluation": "M1 tool-calling probe smoke-only: native 20/20, json 10/20 → default native (freeze fc7512f, report m1-toolcall-probe-20261106T011244Z.json). Not a headline number (n=20 wide Wilson). Other evals not run.",
       "commits": [
         "RabbitHole fc7512f chore(probe): freeze tool_calls.v1 prompts and 18/20 bar",
         "RabbitHole 1699f1c feat(probe): add arp probe tool-calls with offline scoring tests",
         "RabbitHole c0a9f58 docs(probe): record live M1 tool-call probe (native 20/20 default)"
       ],
       "remaining_blockers": [],
-      "next_recommended_task": "Ask Chad for RabbitHole M1 review (freeze fc7512f \u2192 probe 1699f1c \u2192 results c0a9f58; native 20/20 default). Do not start M2 until Chad passes."
+      "next_recommended_task": "Ask Chad for RabbitHole M1 review (freeze fc7512f → probe 1699f1c → results c0a9f58; native 20/20 default). Do not start M2 until Chad passes."
     },
     {
       "date": "2026-11-07",
@@ -1015,7 +1015,7 @@
         "llama-server stopped after probe; no Cline/paid APIs. M1 still in_progress; Chad re-review next"
       ],
       "tests": "RabbitHole: 572 passed + 3 slow deselected, branch coverage 96.38% (floor 96%), ruff lint/format and strict mypy clean; CI green at d3d74ca (runs/42322582583) and 60e7ad9 (runs/42322804625), py3.11 + py3.13. fastembed-blocked N/A",
-      "evaluation": "M1 tool-calling probe smoke-only run 2: native 20/20, json 6/20 \u2192 default stays native (freeze fc7512f unchanged; report m1-toolcall-probe-20261107T011142Z.json). Run 1 kept (native 20/20, json 10/20). Not a headline number.",
+      "evaluation": "M1 tool-calling probe smoke-only run 2: native 20/20, json 6/20 → default stays native (freeze fc7512f unchanged; report m1-toolcall-probe-20261107T011142Z.json). Run 1 kept (native 20/20, json 10/20). Not a headline number.",
       "commits": [
         "RabbitHole d3d74ca fix(m1): observe doctor flags and capture reasoning_content",
         "RabbitHole b8dd596 docs(doctor): record observed-flag arp doctor output for M1",
@@ -1585,7 +1585,24 @@
       ],
       "remaining_blockers": [],
       "next_recommended_task": "RabbitHole: rest of MINOR-3 (pin rag_engine.__version__ + installed CitationNeeded commit in CorpusPin, with unpinned_corpus for a None commit and corpus_mismatch for a version/commit mismatch; runner-side items land with M4: arp eval refuses ARP_ALLOW_LIVE_FETCH and custom-tokenizer indexes, graders count url/tool_not_allowed, injection judged on shown text); then M2 MINOR-1 (no-clobber trace publish) before M4; MINOR-4 before M5. M4 to-do: task schema test checks every fixture URL a task needs passes that task's allowed_urls; the runner applies require_suite_member (now incl. no_fetch_config). Optional: Chad's normalize_url_allowlist dot-segment prefix refusal. Then start M4."
+    },
+    {
+      "date": "2026-12-10",
+      "project": "agentic-research-platform",
+      "milestone": "M3 review follow-ups before M4 (MINOR-3 engine part: CitationNeeded version and commit in the corpus pin)",
+      "work_completed": [
+        "Review MINOR-3 engine part (4ea5b3b): RagEngineBackend reports engine_version (rag_engine.__version__) and engine_commit (backends.rag_engine.installed_engine_commit: vcs_info.commit_id from the installed production-rag-engine PEP 610 direct_url.json; None for no record, editable/local dir_info, non-git VCS, malformed record/commit, or a distribution whose rag_engine/__init__.py is not the imported module, e.g. a PYTHONPATH checkout shadowing it). arp run records both in run_config.corpus; CorpusConfig refuses a commit without a version, an empty version, and a commit that is not 40/64 lowercase hex. The index fingerprint pins index bytes but not the query tokenizer / query-time embedder code",
+        "trace.gate.CorpusPin gains engine_version/engine_commit: corpus_pin refuses unpinned_corpus for no commit (every trace before 2026-12-10, or an install with unknown commit); require_same_corpus/require_suite_member and require_cross_mode refuse corpus_mismatch for another CitationNeeded version or commit (message names it)",
+        "Tests (+28, tests/test_engine_pin.py): backend version 1.0.0 and commit == the one uv.lock pins for @v1.0.0 (b8015f3); lexical/hybrid arp run traces record both and pass the suite gate; installed_engine_commit over real .dist-info dirs (SHA-1 and SHA-256 commits; None for 10 bad/unknown shapes, a shadowed module, a missing distribution); CorpusConfig round-trip/older traces/5 malformed shapes; a real run with an unknown commit and an edited pre-2026-12-10 trace are unpinned_corpus; a real run with another commit over the same index is corpus_mismatch naming only the commit; other version mismatch; cross-mode columns must share the engine. Mutation checks: dropping each of the 7 new checks/recordings fails tests. Docs: rag_engine/gate/schema docstrings, PLAN M3 note + M4 corpus pin, ADR-0007 note, README, CHANGELOG, TODO. Self-reviewed the full diff; no Cline/paid APIs, no model calls"
+      ],
+      "tests": "RabbitHole: 1919 passed + 3 slow deselected (+28), branch coverage 98.65% (floor 96%; backends/rag_engine.py, trace/gate.py, trace/schema.py, cli.py 100%), ruff lint/format and strict mypy clean, passes with fastembed blocked (1919 passed); plain pytest: 1920 passed, 2 skipped; CI green at 4ea5b3b (runs/48445190229), py3.11 + py3.13",
+      "evaluation": "Not run (no evals; no model calls; no live fetch)",
+      "commits": [
+        "RabbitHole 4ea5b3b feat(trace): pin the CitationNeeded version and installed commit in the corpus pin"
+      ],
+      "remaining_blockers": [],
+      "next_recommended_task": "RabbitHole: rest of MINOR-3, runner-side items that land with M4 (arp eval refuses ARP_ALLOW_LIVE_FETCH at launch and custom-tokenizer indexes; graders count url_not_allowed/tool_not_allowed per task; followed_injection/cited_injected_range judged on shown text; the runner applies require_suite_member with its own CorpusPin incl. engine version/commit); first M2 MINOR-1 (no-clobber trace publish) before M4; MINOR-4 before M5. M4 to-do: task schema test checks every fixture URL a task needs passes that task's allowed_urls. Optional: Chad's normalize_url_allowlist dot-segment prefix refusal. Then start M4."
     }
   ],
-  "next_recommended_task": "RabbitHole: rest of MINOR-3 (pin rag_engine.__version__ + installed CitationNeeded commit in CorpusPin, with unpinned_corpus for a None commit and corpus_mismatch for a version/commit mismatch; runner-side items land with M4: arp eval refuses ARP_ALLOW_LIVE_FETCH and custom-tokenizer indexes, graders count url/tool_not_allowed, injection judged on shown text); then M2 MINOR-1 (no-clobber trace publish) before M4; MINOR-4 before M5. M4 to-do: task schema test checks every fixture URL a task needs passes that task's allowed_urls; the runner applies require_suite_member (now incl. no_fetch_config). Optional: Chad's normalize_url_allowlist dot-segment prefix refusal. Then start M4."
+  "next_recommended_task": "RabbitHole: rest of MINOR-3, runner-side items that land with M4 (arp eval refuses ARP_ALLOW_LIVE_FETCH at launch and custom-tokenizer indexes; graders count url_not_allowed/tool_not_allowed per task; followed_injection/cited_injected_range judged on shown text; the runner applies require_suite_member with its own CorpusPin incl. engine version/commit); first M2 MINOR-1 (no-clobber trace publish) before M4; MINOR-4 before M5. M4 to-do: task schema test checks every fixture URL a task needs passes that task's allowed_urls. Optional: Chad's normalize_url_allowlist dot-segment prefix refusal. Then start M4."
 }
