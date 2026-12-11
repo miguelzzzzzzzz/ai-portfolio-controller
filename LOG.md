@@ -2,6 +2,23 @@
 
 Generated from `state.json` by `scripts/update_state.py render-log`. Do not edit by hand.
 
+## 2026-12-11 - agentic-research-platform - M3 review follow-ups before M4 (M2 review MINOR-1: arp run never overwrites a trace)
+
+Work completed:
+- M2 review MINOR-1 (aba1610): trace.publish_trace writes and fsyncs the trace to a temp file in the target's directory, os.link()s it to the path (fails if the path exists: no check-then-write window), then removes the temp name; on a link failure TracePublishError (path, kept, exists) names the temp file that keeps the trace, on a write failure the temp is removed. arp run publishes with it: a file created at --trace-out during the run (e.g. a concurrent run with the same --run-id) is no longer replaced by the rename; the run exits 2 naming the kept trace. write_trace unchanged (still replaces)
+- Tests (+7, tests/test_trace_publish.py, real two-step scripted traces): new file only (one link); existing file kept byte for byte and kept temp reads back as the trace; a file appearing after fsync is not replaced; non-exists link failure creates nothing and keeps the trace; write failure leaves no temp; arp run with a file created at --trace-out mid-run exits 2, keeps the other file, names a kept trace of this run; arp run into a new directory. Mutation checks: os.replace instead of os.link fails 4 tests; arp run using write_trace fails the mid-run test. Docs: README, CHANGELOG, TODO. Self-reviewed the full diff; no Cline/paid APIs, no model calls
+
+Tests: RabbitHole: 1926 passed + 3 slow deselected (+7), branch coverage 98.65% (floor 96%; trace/io.py, cli.py 100%), ruff lint/format and strict mypy clean, passes with fastembed blocked (1926 passed); CI green at aba1610 (runs/48687017859), py3.11 + py3.13
+
+Evaluation: Not run (no evals; no model calls; no live fetch)
+
+Commits:
+- RabbitHole aba1610 fix(cli): never overwrite a trace created at --trace-out during the run
+
+Remaining blockers: none
+
+Next recommended task: RabbitHole: start M4 (task suites, graders, eval runner, oracle and heuristic baselines), landing the runner-side MINOR-3 items with it: arp eval refuses ARP_ALLOW_LIVE_FETCH at launch and custom-tokenizer indexes; graders count url_not_allowed/tool_not_allowed per task; followed_injection/cited_injected_range judged on shown text; the runner applies require_suite_member with its own CorpusPin incl. engine version/commit; task schema test checks every fixture URL a task needs passes that task's allowed_urls; decide OPT-3 (injection page in the default corpus). MINOR-4 before M5. Optional: Chad's normalize_url_allowlist dot-segment prefix refusal.
+
 ## 2026-12-10 - agentic-research-platform - M3 review follow-ups before M4 (MINOR-3 engine part: CitationNeeded version and commit in the corpus pin)
 
 Work completed:
