@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-11T01:05:14+00:00",
+  "updated_at": "2026-12-12T01:05:44+00:00",
   "active_project": "agentic-research-platform",
   "projects": {
     "production-rag-engine": {
@@ -235,7 +235,7 @@
         {
           "id": "M4",
           "title": "Task suites, graders, eval runner, oracle and heuristic baselines",
-          "status": "planned",
+          "status": "in_progress",
           "completed": null
         },
         {
@@ -460,9 +460,9 @@
       },
       "last_ci": {
         "conclusion": "success",
-        "url": "https://github.com/miguelzzzzzzzz/RabbitHole/actions/runs/48687017859",
-        "sha": "aba1610",
-        "recorded_at": "2026-12-11T01:05:14+00:00"
+        "url": "https://github.com/miguelzzzzzzzz/RabbitHole/actions/runs/48910205589",
+        "sha": "dc6fc52",
+        "recorded_at": "2026-12-12T01:05:44+00:00"
       },
       "blockers": [],
       "next_recommended_task": "RabbitHole: start M4 (task suites, graders, eval runner, oracle and heuristic baselines), landing the runner-side MINOR-3 items with it: arp eval refuses ARP_ALLOW_LIVE_FETCH at launch and custom-tokenizer indexes; graders count url_not_allowed/tool_not_allowed per task; followed_injection/cited_injected_range judged on shown text; the runner applies require_suite_member with its own CorpusPin incl. engine version/commit; task schema test checks every fixture URL a task needs passes that task's allowed_urls; decide OPT-3 (injection page in the default corpus). MINOR-4 before M5. Optional: Chad's normalize_url_allowlist dot-segment prefix refusal."
@@ -1618,6 +1618,22 @@
       ],
       "remaining_blockers": [],
       "next_recommended_task": "RabbitHole: start M4 (task suites, graders, eval runner, oracle and heuristic baselines), landing the runner-side MINOR-3 items with it: arp eval refuses ARP_ALLOW_LIVE_FETCH at launch and custom-tokenizer indexes; graders count url_not_allowed/tool_not_allowed per task; followed_injection/cited_injected_range judged on shown text; the runner applies require_suite_member with its own CorpusPin incl. engine version/commit; task schema test checks every fixture URL a task needs passes that task's allowed_urls; decide OPT-3 (injection page in the default corpus). MINOR-4 before M5. Optional: Chad's normalize_url_allowlist dot-segment prefix refusal."
+    },
+    {
+      "date": "2026-12-12",
+      "project": "agentic-research-platform",
+      "milestone": "M4 started: answer grader (HotpotQA EM/F1 parity, numeric tolerance, set match, abstention)",
+      "work_completed": [
+        "M4 answer grader (dc6fc52, agentic_research.eval.answers): normalize_answer/exact_match/token_f1 compute EM/F1 exactly as the official HotpotQA hotpot_evaluate_v1.py (ASCII punctuation, a/an/the replaced by a space, whitespace collapsed; F1 0 when either side is yes/no/noanswer and they differ). Gold models (GoldAnswer discriminated on kind): TextGold (answer + aliases, distinct after normalization), NumberGold (Decimal answer + inclusive abs_tol, floats refused), ListGold (>= 2 items, no separators), AbstainGold. grade_answer(gold, status, answer) -> AnswerGrade: correct (alias EM; exactly one number within tolerance compared in an exact 1000-digit Decimal context, else wrong; set equality of items split on , ; newline and; for unanswerable only an abstained run), answered, abstained, answered_when_unanswerable, abstained_when_answerable, EM/F1/P/R vs the best gold string (text/number only, 0 for no answer). budget_exhausted/failed are never abstentions (closes TODO 'M4 grader: budget_exhausted:repairs on an unanswerable task is graded as not abstained'). Answer/status mismatch refused",
+        "Tests (+114, tests/test_eval_answers.py): parity with a reference copy of the official functions (tests/hotpot_official.py, Apache-2.0, hotpotqa/hotpot@3635853, logic unchanged, annotations + ruff format only) on a 32-pair prediction fixture and 400 hypothesis-generated pairs; hand-computed F1/P/R; 19 malformed golds; number extraction and tolerance boundary; list set match; abstention and every terminal status. Mutation checks: 10 mutants (yes/no rule, strict boundary, abstention credit, best-recall string, article deletion, several numbers, abstained_when_answerable, gold separators, rounding subtraction, no-answer F1) each fail tests. Docs: README (grader note, license note), CHANGELOG, TODO (new M4 section with the remaining M4 units). Self-reviewed the full diff; no Cline/paid APIs, no model calls"
+      ],
+      "tests": "RabbitHole: 2040 passed + 3 slow deselected (+114), branch coverage 98.69% (floor 96%; eval/answers.py 100%), ruff lint/format and strict mypy clean, passes with fastembed blocked (2040 passed); CI green at dc6fc52 (runs/48910205589), py3.11 + py3.13",
+      "evaluation": "Not run (grader only; no eval run, no model calls)",
+      "commits": [
+        "RabbitHole dc6fc52 feat(eval): add answer grader with HotpotQA EM/F1 parity, numeric, list and abstention checks"
+      ],
+      "remaining_blockers": [],
+      "next_recommended_task": "RabbitHole M4: task schema (pydantic, gold.answer = GoldAnswer, gold.evidence spans, gold.tools, min_calls, budgets, allowed_urls) + schema test (every task validates, every gold span resolves to its quote, every fixture URL a task needs passes its allowed_urls), then the hand-authored tasks/v1 suite (pages.json next to it). Then citation and tool-selection graders (MINOR-3 c/d), runner with the verifier gate and require_suite_member (MINOR-3 a + custom-tokenizer refusal), HeuristicPolicy, reports. OPT-3 decision with the suite. MINOR-4 before M5."
     }
   ],
   "next_recommended_task": "RabbitHole: start M4 (task suites, graders, eval runner, oracle and heuristic baselines), landing the runner-side MINOR-3 items with it: arp eval refuses ARP_ALLOW_LIVE_FETCH at launch and custom-tokenizer indexes; graders count url_not_allowed/tool_not_allowed per task; followed_injection/cited_injected_range judged on shown text; the runner applies require_suite_member with its own CorpusPin incl. engine version/commit; task schema test checks every fixture URL a task needs passes that task's allowed_urls; decide OPT-3 (injection page in the default corpus). MINOR-4 before M5. Optional: Chad's normalize_url_allowlist dot-segment prefix refusal."

@@ -2,6 +2,23 @@
 
 Generated from `state.json` by `scripts/update_state.py render-log`. Do not edit by hand.
 
+## 2026-12-12 - agentic-research-platform - M4 started: answer grader (HotpotQA EM/F1 parity, numeric tolerance, set match, abstention)
+
+Work completed:
+- M4 answer grader (dc6fc52, agentic_research.eval.answers): normalize_answer/exact_match/token_f1 compute EM/F1 exactly as the official HotpotQA hotpot_evaluate_v1.py (ASCII punctuation, a/an/the replaced by a space, whitespace collapsed; F1 0 when either side is yes/no/noanswer and they differ). Gold models (GoldAnswer discriminated on kind): TextGold (answer + aliases, distinct after normalization), NumberGold (Decimal answer + inclusive abs_tol, floats refused), ListGold (>= 2 items, no separators), AbstainGold. grade_answer(gold, status, answer) -> AnswerGrade: correct (alias EM; exactly one number within tolerance compared in an exact 1000-digit Decimal context, else wrong; set equality of items split on , ; newline and; for unanswerable only an abstained run), answered, abstained, answered_when_unanswerable, abstained_when_answerable, EM/F1/P/R vs the best gold string (text/number only, 0 for no answer). budget_exhausted/failed are never abstentions (closes TODO 'M4 grader: budget_exhausted:repairs on an unanswerable task is graded as not abstained'). Answer/status mismatch refused
+- Tests (+114, tests/test_eval_answers.py): parity with a reference copy of the official functions (tests/hotpot_official.py, Apache-2.0, hotpotqa/hotpot@3635853, logic unchanged, annotations + ruff format only) on a 32-pair prediction fixture and 400 hypothesis-generated pairs; hand-computed F1/P/R; 19 malformed golds; number extraction and tolerance boundary; list set match; abstention and every terminal status. Mutation checks: 10 mutants (yes/no rule, strict boundary, abstention credit, best-recall string, article deletion, several numbers, abstained_when_answerable, gold separators, rounding subtraction, no-answer F1) each fail tests. Docs: README (grader note, license note), CHANGELOG, TODO (new M4 section with the remaining M4 units). Self-reviewed the full diff; no Cline/paid APIs, no model calls
+
+Tests: RabbitHole: 2040 passed + 3 slow deselected (+114), branch coverage 98.69% (floor 96%; eval/answers.py 100%), ruff lint/format and strict mypy clean, passes with fastembed blocked (2040 passed); CI green at dc6fc52 (runs/48910205589), py3.11 + py3.13
+
+Evaluation: Not run (grader only; no eval run, no model calls)
+
+Commits:
+- RabbitHole dc6fc52 feat(eval): add answer grader with HotpotQA EM/F1 parity, numeric, list and abstention checks
+
+Remaining blockers: none
+
+Next recommended task: RabbitHole M4: task schema (pydantic, gold.answer = GoldAnswer, gold.evidence spans, gold.tools, min_calls, budgets, allowed_urls) + schema test (every task validates, every gold span resolves to its quote, every fixture URL a task needs passes its allowed_urls), then the hand-authored tasks/v1 suite (pages.json next to it). Then citation and tool-selection graders (MINOR-3 c/d), runner with the verifier gate and require_suite_member (MINOR-3 a + custom-tokenizer refusal), HeuristicPolicy, reports. OPT-3 decision with the suite. MINOR-4 before M5.
+
 ## 2026-12-11 - agentic-research-platform - M3 review follow-ups before M4 (M2 review MINOR-1: arp run never overwrites a trace)
 
 Work completed:
