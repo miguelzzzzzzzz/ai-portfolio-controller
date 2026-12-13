@@ -2,6 +2,23 @@
 
 Generated from `state.json` by `scripts/update_state.py render-log`. Do not edit by hand.
 
+## 2026-12-13 - agentic-research-platform - M4 (task schema, suite loader, gold-span checks)
+
+Work completed:
+- M4 task schema and suite loader (1a92940, agentic_research.eval.tasks): TaskSpec (id, version, category incl. fault, split dev/test, question, gold, optional budgets, allowed_tools/allowed_urls normalized as on Task); Gold = answer (GoldAnswer) + evidence (GoldSpan: corpus-relative source, start, end, quote with len == end-start; doc_id derived as CitationNeeded format 2) + tools (GoldTools: required, >= 1 acceptable_sets each containing required and no forbidden tool, forbidden, expected_first in some set; valid non-reserved non-repeated names) + min_calls (>= smallest acceptable set). Refused: abstain answer iff unanswerable, evidence on abstain gold, repeated span, acceptable set outside allowed_tools, budgets.max_tool_calls < min_calls, fault tasks until M6. to_task() passes only question, id and allowlists (no gold). load_suite: suite.yaml (suite, corpus_id) + dev.yaml/test.yaml, split must match its file, unique ids, other YAML files refused, duplicate-key-safe YAML (incl. keys overriding a << merge), no implicit-type coercion (yes / 0.1 fail); TaskSuite.sha256 over every file (length-prefixed paths and bytes). check_suite(suite, backend, tool_names, pages): corpus_mismatch, unknown_tool, unknown_document / span_out_of_range / quote_mismatch against the stored normalized text, url_not_allowed (page evidence vs allowed_urls), fetch_without_page; require_valid_suite raises listing all
+- Tests (+86, tests/test_eval_tasks.py): round trip, to_task carries no gold; 26 malformed tasks, 11 malformed spans, 14 malformed gold-tool shapes; loader (both splits, hash over every file, 12 load refusals, unexpected YAML, duplicate/merge keys, implicit types); checks against the fixture CitationNeeded index + bound fixture pages (raw-file offsets lost to normalization are span_out_of_range) and FixtureSearchBackend. Mutation checks: dropping any of 22 checks fails tests. Docs: README, CHANGELOG, PLAN M4 note (spans by source path, suite layout), TODO. Box note: the RabbitHole venv's coverage package dir had been wiped (box 'coverage' folder rule); reinstalled coverage 7.17.1. Self-reviewed the full diff; no Cline/paid APIs, no model calls
+
+Tests: RabbitHole: 2126 passed + 3 slow deselected (+86), branch coverage 98.76% (floor 96%; eval/tasks.py 100%), ruff lint/format and strict mypy clean, passes with fastembed blocked (2126 passed); CI green at 1a92940 (runs/49050003817), py3.11 + py3.13
+
+Evaluation: Not run (schema/loader only; no eval run, no model calls)
+
+Commits:
+- RabbitHole 1a92940 feat(eval): add task schema, suite loader and gold-span checks against the index
+
+Remaining blockers: none
+
+Next recommended task: RabbitHole M4: hand-authored tasks/v1 suite (suite.yaml corpus_id=rabbithole-tasks-v1, dev.yaml/test.yaml, >= 3 tasks per category except fault, fixture docs/pages as needed, pages.json moved next to it) + the committed-suite schema test (load_suite + require_valid_suite against the fixture index, registry and bound pages); OPT-3 decision with it. Then citation and tool-selection graders (MINOR-3 c/d), runner with the verifier gate and require_suite_member (MINOR-3 a + custom-tokenizer refusal), HeuristicPolicy, reports. MINOR-4 before M5.
+
 ## 2026-12-12 - agentic-research-platform - M4 started: answer grader (HotpotQA EM/F1 parity, numeric tolerance, set match, abstention)
 
 Work completed:
