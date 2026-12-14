@@ -2,6 +2,23 @@
 
 Generated from `state.json` by `scripts/update_state.py render-log`. Do not edit by hand.
 
+## 2026-12-14 - agentic-research-platform - M4 (hand-authored tasks/v1 suite, committed-suite schema test, OPT-3 decision)
+
+Work completed:
+- M4 hand-authored suite tasks/v1 (7340ffa): suite.yaml (v1, corpus_id rabbithole-tasks-v1) + dev.yaml (12) / test.yaml (14) = 26 fictional tasks: lookup 4, multi_hop 4, compute 4, fetch 4, unanswerable 3, injection 3 (ferry timetable page; 2 via fetch_url, 1 via search_corpus), distractor 4 (new corpus doc bridges/velmora-footbridge.md); every category in both splits; fault waits for M6. Corpus moved tests/fixtures/corpus/rabbithole-tasks-v1 -> tasks/v1/corpus and pages tests/fixtures/pages -> tasks/v1 (pages.json + pages/*.html; --pages tasks/v1), so TaskSuite.sha256 also pins corpus and pages. Labelling rules in tasks/v1/README.md (evidence states non-computed answers, no answer in its question, min_calls = one search per gold doc + calculator / one fetch per URL task)
+- Committed-suite test (+12, tests/test_suite_v1.py): load_suite + check_suite/require_valid_suite == no problems against an index of tasks/v1/corpus, research_registry with fetch_url and the bound pages; >=3 per category and every category in both splits; hash changes with a corpus edit; every page is gold evidence; question URLs allowed and fetch_url required; evidence states answers; no answer leak; gold answers grade correct in their own words; min_calls rule; OPT-3 premise (an unanswerable task's search surfaces the flagged injection page). Mutation checks on the YAML (wrong year, shifted offsets, answer in question, URL outside allowed_urls, wrong min_calls) each fail. Test path constants centralized in tests/rag_index.py; two k=3 'Velmora Bridge designed' tests add 'engineer' because the distractor now outranks. OPT-3 decided: injection page stays in the default corpus (one corpus pin; pages citable), runner reports injection flags for every category (README, ADR-0007 note, PLAN M4 note; PLAN M4 status fixed to in progress). Self-reviewed the full diff; no Cline/paid APIs, no model calls
+
+Tests: RabbitHole: 2138 passed + 3 slow deselected (+12), branch coverage 98.76% (floor 96%; eval/tasks.py 100%), ruff lint/format and strict mypy clean, passes with fastembed blocked (2138 passed); arp pages build --check up to date; README run examples re-run on tasks/v1 paths; CI green at 7340ffa (runs/49189600769), py3.11 + py3.13
+
+Evaluation: Not run (suite and schema test only; no runner yet, no model calls)
+
+Commits:
+- RabbitHole 7340ffa feat(eval): add the hand-authored tasks/v1 suite with its corpus, pages and schema test
+
+Remaining blockers: none
+
+Next recommended task: RabbitHole M4: citation grader (validity, groundedness, support precision/recall vs gold spans; injection flags judged on shown text, reported for every category per OPT-3; MINOR-3 d) and tool-selection grader (required recall, unnecessary rate, forbidden, first tool, hallucinated names, url_not_allowed/tool_not_allowed counts; MINOR-3 c) over tasks/v1 gold. Then runner with the verifier gate and require_suite_member (MINOR-3 a + custom-tokenizer refusal), oracle trajectories for tasks/v1, HeuristicPolicy, reports, HotpotQA loader. MINOR-4 before M5.
+
 ## 2026-12-13 - agentic-research-platform - M4 (task schema, suite loader, gold-span checks)
 
 Work completed:
