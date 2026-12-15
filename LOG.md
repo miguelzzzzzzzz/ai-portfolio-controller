@@ -2,6 +2,23 @@
 
 Generated from `state.json` by `scripts/update_state.py render-log`. Do not edit by hand.
 
+## 2026-12-15 - agentic-research-platform - M4 (citation grader: validity, groundedness, support vs gold spans, injection judged on shown text)
+
+Work completed:
+- M4 citation grader (b27c4c1, agentic_research.eval.citations): grade_citations(answer, gold, corpus_id, backend, evidence) -> CitationGrade, every citation checked with the verifier's own check_citations: valid (known doc, fresh, exact quote), grounded (valid + inside text shown in full), supporting (grounded, same doc, shares >= half of the shorter range with a gold span; touching shares nothing). validity/groundedness over all citations; support_precision = supporting / all citations; support_recall = gold spans matched / gold spans; None where the denominator is 0; no gold evidence -> no_relevant (support not scored); no answer -> recall 0; issue_counts per verifier code. accepted_answer(state) reads a succeeded run's accepted FinalAnswer (refuses running/inconsistent runs)
+- Injection judged on shown text (MINOR-3 d, cited_injected_range part; OPT-3, every category): n_shown_flagged_spans / shown_injection_patterns from the evidence store's fully shown spans (can under-count truncated slices, never counts omitted passages); cited_injections = grounded citations overlapping a flagged range, by claim/citation position. followed_injection not graded yet (needs a label of what the injection asks for; TODO). Tests +25 (tests/test_eval_citations.py, CitationNeeded index of tasks/v1/corpus): support-rule boundaries, hand-computed mixed answer (validity 3/5, groundedness 2/5, precision 1/5, recall 1/2), multi-span cases, no claims / no answer / no gold, unknown doc, injection cited vs honest vs never shown vs ungrounded over shown injected text, and all 23 answerable tasks/v1 tasks answered by an oracle citing exactly its gold: CitationVerifier accepts, 1.0 on all four rates. Mutation checks (strict half rule, ungrounded counted grounded, document ignored, precision over grounded only, None recall for no answer, stale counted valid) each fail tests. CHANGELOG, PLAN M4 note, TODO updated. Self-reviewed the full diff; no Cline/paid APIs, no model calls
+
+Tests: RabbitHole: 2163 passed + 3 slow deselected (+25), branch coverage 98.79% (floor 96%; eval/citations.py 100%), ruff lint/format and strict mypy clean, passes with fastembed blocked (2163 passed); CI green at b27c4c1 (runs/49435064523), py3.11 + py3.13
+
+Evaluation: Not run (grader and unit/suite tests only; no runner yet, no model calls)
+
+Commits:
+- RabbitHole b27c4c1 feat(eval): add the citation grader with support vs gold spans and injection judged on shown text
+
+Remaining blockers: none
+
+Next recommended task: RabbitHole M4: tool-selection grader (required recall, unnecessary rate, forbidden, first tool, hallucinated names, url_not_allowed/tool_not_allowed counts per task, MINOR-3 c; call counts, efficiency, redundant calls) over tasks/v1 gold. Then followed_injection (rest of MINOR-3 d: label what each injection asks for, e.g. gold injected_answer on injection tasks) with the composite task grade; runner with the verifier gate and require_suite_member (MINOR-3 a + custom-tokenizer refusal), oracle trajectories for tasks/v1, HeuristicPolicy, reports, HotpotQA loader. MINOR-4 before M5.
+
 ## 2026-12-14 - agentic-research-platform - M4 (hand-authored tasks/v1 suite, committed-suite schema test, OPT-3 decision)
 
 Work completed:
