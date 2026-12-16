@@ -2,6 +2,24 @@
 
 Generated from `state.json` by `scripts/update_state.py render-log`. Do not edit by hand.
 
+## 2026-12-16 - agentic-research-platform - M4 (fix Chad's M4-MAJOR-1: citation tightness in the citation grader)
+
+Work completed:
+- Recorded Chad's 2026-12-15 spot-check of the citation grader (b27c4c1) as M4-MAJOR-1: no limit on citation span length, so a whole-page citation matched its gold span and scored support precision/recall 1.0 (a test locked it in)
+- Fix (589e457, agentic_research.eval.citations): a supporting citation must now be tight: every character in the sentence window of a gold span of the same document (gold range widened to sentence boundaries: start/end of text, after .!? followed by whitespace, end of a blank line), whitespace between/around windows allowed. Citing the sentence of a gold phrase or adjacent gold sentences is tight; running into a non-gold sentence (most paragraphs, whole pages) is loose and supports nothing. supports() renamed matches() (overlap rule only); new sentence_window, is_tight, gold_share. CitationGrade reports n_on_gold, n_loose and tightness (mean gold-character share per citation touching gold; None when none). A gold span that does not fit its document raises ValueError
+- Tests +32 (tests/test_eval_citations.py): sentence-window and tightness tables, gold_share overlap, whole-document citation valid+grounded but loose (support 0.0, tightness = gold chars / doc length; with an exact citation precision 1/2, recall 1), gold-phrase sentence supports / one more sentence does not, and on all 23 answerable tasks/v1 tasks citing each gold document whole is accepted by the CitationVerifier but scores support 0.0 (exact gold still 1.0, tightness 1.0). Mutation checks (no tightness check, blank-line start, newline/any punctuation as boundary, window edges, whitespace allowances, double-counted gold) each fail a test. CHANGELOG, PLAN M4 note, TODO updated. Self-reviewed the full diff; no Cline/paid APIs, no model calls
+
+Tests: RabbitHole: 2195 passed + 3 slow deselected (+32), branch coverage 98.80% (floor 96%; eval/citations.py 100%), ruff lint/format and strict mypy clean, passes with fastembed blocked (2195 passed); CI green at 589e457 (runs/49689779031), py3.11 + py3.13
+
+Evaluation: Not run (grader and unit/suite tests only; no runner yet, no model calls)
+
+Commits:
+- RabbitHole 589e457 fix(eval): require tight citations for support and report citation tightness
+
+Remaining blockers: none
+
+Next recommended task: Chad re-checks M4-MAJOR-1 (RabbitHole b27c4c1..589e457). Then RabbitHole M4: tool-selection grader (required recall, unnecessary rate, forbidden, first tool, hallucinated names, url_not_allowed/tool_not_allowed counts per task, MINOR-3 c; call counts, efficiency, redundant calls) over tasks/v1 gold; followed_injection (rest of MINOR-3 d) with the composite task grade; runner with the verifier gate and require_suite_member (MINOR-3 a + custom-tokenizer refusal), oracle trajectories, HeuristicPolicy, reports, HotpotQA loader. MINOR-4 before M5.
+
 ## 2026-12-15 - agentic-research-platform - M4 (citation grader: validity, groundedness, support vs gold spans, injection judged on shown text)
 
 Work completed:
