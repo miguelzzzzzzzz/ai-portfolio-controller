@@ -2,6 +2,26 @@
 
 Generated from `state.json` by `scripts/update_state.py render-log`. Do not edit by hand.
 
+## 2026-12-17 - agentic-research-platform - M4 (fix Chad's M4-MINOR-1/2: sentence-window boundaries of the citation tightness rule)
+
+Work completed:
+- Recorded Chad's 2026-12-16 re-check of M4-MAJOR-1 (b27c4c1..589e457): MAJOR closed, 2 MINORs in sentence_window, both looser than its comment said: M4-MINOR-1 closing quotes/brackets after .!? (." .)) did not end a sentence, so a gold-sentence citation could run into the next one; M4-MINOR-2 a single newline did not end a sentence, so headings and table rows merged (fetch-lorry-toll: the gold Lorry row's window was the whole toll table, Car row included)
+- Fix (03c5e7c, agentic_research.eval.citations): closing quotes/brackets (" ' ” ’ ) ] }) after the terminal mark stay in the sentence, boundary after them when whitespace follows; a line break (\n, \r\n, \r) ends a sentence unless the next line starts (after indentation) with a lower-case letter. The exception keeps hard-wrapped prose sentences whole: without it, citing the whole wrapped gold sentence on distractor-footbridge-completed would be loose. Documented cost: a lower-case table cell/list line joins the line before it; a wrap before an upper-case word only makes the rule stricter. Measured on the stored tasks/v1 text: 3 of 31 gold-span windows narrowed (Lorry row, ferry heading on 2 tasks), none widened
+- Tests +38 (tests/test_eval_citations.py): window tables for closers (straight/curly/stacked/brace, closers without following whitespace, closing quote without terminal mark) and line breaks (cells, row across lines, wrapped prose, upper-case wrap, \r\n and \r, indentation, list/heading lines); tightness cases for both findings; real toll notice: gold row 1.0, Car+Lorry rows and header+table loose; footbridge: whole wrapped gold sentence supports, one more sentence does not. Deliberately updated: '# Title' window now ends at the first line break; the 'Six\nseven?' row kept (the old 'newline as boundary' mutation still fails it, now via the lower-case wrap exception). 12 mutations (no closers, closers alone, no curly, no brace, no lookahead, no line-break boundary, no wrap exception, wrap on any letter, no indent skip, \n only, blank lines only, \r\n twice) each fail a test. tasks/v1: exact gold still 1.0 on all 23 answerable tasks, whole-document citations still 0.0. CHANGELOG, PLAN M4 note, TODO updated. Self-reviewed the full diff; no Cline/paid APIs, no model calls
+- CI fix (ef5cc24): CI installs mypy unpinned and resolved 2.5.0 (local lock: 2.4.1), which rejected list[object] passed to ToolRegistry in tests/test_corpus_pin.py (_loop_trace), so 03c5e7c's CI was red at the mypy step (runs/49948175404; tests not reached); typed the parameter Tool[Any, Any] | None, clean under mypy 2.4.1 and 2.5.0, no behaviour change
+
+Tests: RabbitHole: 2233 passed + 3 slow deselected (+38), branch coverage 98.80% (floor 96%; eval/citations.py 100%), ruff lint/format and strict mypy clean (2.4.1 locally, 2.5.0 in CI), passes with fastembed blocked (2233 passed); CI red at 03c5e7c (runs/49948175404, mypy 2.5.0 on an untouched test), green at ef5cc24 (runs/49948506709), py3.11 + py3.13
+
+Evaluation: Not run (grader and unit/suite tests only; no runner yet, no model calls)
+
+Commits:
+- RabbitHole 03c5e7c fix(eval): end citation sentence windows after closing quotes and at line breaks
+- RabbitHole ef5cc24 test(corpus-pin): type the custom fetch tool as a Tool for mypy 2.5
+
+Remaining blockers: none
+
+Next recommended task: RabbitHole M4: tool-selection grader (required recall, unnecessary rate, forbidden, first tool, hallucinated names, url_not_allowed/tool_not_allowed counts per task, MINOR-3 c; call counts, efficiency, redundant calls) over tasks/v1 gold. Then followed_injection (rest of MINOR-3 d) with the composite task grade; runner with the verifier gate and require_suite_member (MINOR-3 a + custom-tokenizer refusal), oracle trajectories, HeuristicPolicy, reports, HotpotQA loader. MINOR-4 before M5. Optional: Chad glances at M4-MINOR-1/2 (RabbitHole 03c5e7c), esp. the lower-case line-wrap exception.
+
 ## 2026-12-16 - agentic-research-platform - M4 (fix Chad's M4-MAJOR-1: citation tightness in the citation grader)
 
 Work completed:
