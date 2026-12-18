@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-17T01:14:23+00:00",
+  "updated_at": "2026-12-18T01:15:22+00:00",
   "active_project": "agentic-research-platform",
   "projects": {
     "production-rag-engine": {
@@ -258,9 +258,9 @@
         }
       ],
       "review": {
-        "last_run": "2026-12-16",
+        "last_run": "2026-12-17",
         "passed": false,
-        "reviewer": "Chad (M1 re-check passed at 60e7ad9; M2 review at f36a6c4: 0 CRITICAL, 2 MAJOR, 7 MINOR, 7 OPTIONAL; M2 re-check passed at 1200762 on 2026-11-15 with 0 CRITICAL/MAJOR and new MINOR N-1; M3 review at 46771f7 on 2026-12-03: PASS, 0 CRITICAL, 0 MAJOR, 5 MINOR, 4 OPTIONAL; M3 closed); M4 spot-check of the citation grader b27c4c1 on 2026-12-15: 1 MAJOR (M4-MAJOR-1, citation tightness), fixed in 589e457 on 2026-12-16, re-checked and closed by Chad on 2026-12-16 with 2 MINOR (M4-MINOR-1 closing quotes/brackets, M4-MINOR-2 line breaks in the sentence-window rule), both fixed in 03c5e7c on 2026-12-17",
+        "reviewer": "Chad (M1 re-check passed at 60e7ad9; M2 review at f36a6c4: 0 CRITICAL, 2 MAJOR, 7 MINOR, 7 OPTIONAL; M2 re-check passed at 1200762 on 2026-11-15 with 0 CRITICAL/MAJOR and new MINOR N-1; M3 review at 46771f7 on 2026-12-03: PASS, 0 CRITICAL, 0 MAJOR, 5 MINOR, 4 OPTIONAL; M3 closed); M4 spot-check of the citation grader b27c4c1 on 2026-12-15: 1 MAJOR (M4-MAJOR-1, citation tightness), fixed in 589e457 on 2026-12-16, re-checked and closed by Chad on 2026-12-16 with 2 MINOR (M4-MINOR-1 closing quotes/brackets, M4-MINOR-2 line breaks in the sentence-window rule), both fixed in 03c5e7c on 2026-12-17; Chad re-check of 589e457..ef5cc24 on 2026-12-17 closed M4-MINOR-1 and M4-MINOR-2 (lower-case continuation exception kept)",
         "findings": [
           {
             "severity": "MAJOR",
@@ -465,28 +465,28 @@
           {
             "severity": "MINOR",
             "id": "M4-MINOR-1",
-            "message": "M4 (Chad's re-check of 589e457, 2026-12-16): sentence_window did not end a sentence at .!? followed by a closing quote or bracket (.\" or .)), so a citation of the gold sentence could run into the next sentence and stay tight. Fixed: optional closing quotes/brackets (\" ' ” ’ ) ] }) after the terminal mark, before the whitespace",
+            "message": "M4 (Chad's re-check of 589e457, 2026-12-16): sentence_window did not end a sentence at .!? followed by a closing quote or bracket (.\" or .)), so a citation of the gold sentence could run into the next sentence and stay tight. Fixed: optional closing quotes/brackets (\" ' ” ’ ) ] }) after the terminal mark, before the whitespace; re-checked and closed by Chad 2026-12-17 (589e457..ef5cc24)",
             "resolved": true,
             "resolved_in": "03c5e7c"
           },
           {
             "severity": "MINOR",
             "id": "M4-MINOR-2",
-            "message": "M4 (same re-check): a single newline did not end a sentence, so headings and table rows merged (fetch-lorry-toll: the gold Lorry row's window covered the whole toll table, Car row included). Fixed: a line break ends a sentence unless the next line starts (after indentation) with a lower-case letter (hard-wrapped prose stays one sentence); documented cost: a lower-case table cell/list line joins the line before it; on tasks/v1, 3 of 31 gold windows narrowed, none widened",
+            "message": "M4 (same re-check): a single newline did not end a sentence, so headings and table rows merged (fetch-lorry-toll: the gold Lorry row's window covered the whole toll table, Car row included). Fixed: a line break ends a sentence unless the next line starts (after indentation) with a lower-case letter (hard-wrapped prose stays one sentence); documented cost: a lower-case table cell/list line joins the line before it; on tasks/v1, 3 of 31 gold windows narrowed, none widened; re-checked and closed by Chad 2026-12-17 (589e457..ef5cc24), lower-case continuation exception kept",
             "resolved": true,
             "resolved_in": "03c5e7c"
           }
         ],
-        "note": "Chad FAIL at c0a9f58 (0 CRITICAL, 2 MAJOR, 8 MINOR); fixes d3d74ca..60e7ad9; Chad re-check PASS at 60e7ad9 (0 CRITICAL, 0 MAJOR, 8 MINOR R-1..R-7, R-9; R-8 withdrawn). M1 closed 2026-11-08; MINORs tracked in RabbitHole TODO.md (4d5ec97). | M2 review at f36a6c4 (2026-11-14): 0 CRITICAL, 2 MAJOR, 7 MINOR, 7 OPTIONAL. MAJOR-1, MAJOR-2 and MINOR-4 fixed in 1200762 (2026-11-15), awaiting Chad's re-check; other M2 MINORs tracked in RabbitHole TODO.md. | M4 citation-grader spot-check (2026-12-15): M4-MAJOR-1 fixed in 589e457 (2026-12-16), re-checked and closed by Chad 2026-12-16 with M4-MINOR-1/2, fixed in 03c5e7c (2026-12-17)."
+        "note": "Chad FAIL at c0a9f58 (0 CRITICAL, 2 MAJOR, 8 MINOR); fixes d3d74ca..60e7ad9; Chad re-check PASS at 60e7ad9 (0 CRITICAL, 0 MAJOR, 8 MINOR R-1..R-7, R-9; R-8 withdrawn). M1 closed 2026-11-08; MINORs tracked in RabbitHole TODO.md (4d5ec97). | M2 review at f36a6c4 (2026-11-14): 0 CRITICAL, 2 MAJOR, 7 MINOR, 7 OPTIONAL. MAJOR-1, MAJOR-2 and MINOR-4 fixed in 1200762 (2026-11-15), awaiting Chad's re-check; other M2 MINORs tracked in RabbitHole TODO.md. | M4 citation-grader spot-check (2026-12-15): M4-MAJOR-1 fixed in 589e457 (2026-12-16), re-checked and closed by Chad 2026-12-16 with M4-MINOR-1/2, fixed in 03c5e7c (2026-12-17). Chad re-checked 589e457..ef5cc24 on 2026-12-17 and closed M4-MINOR-1/2, keeping the lower-case continuation exception."
       },
       "last_ci": {
         "conclusion": "success",
-        "url": "https://github.com/miguelzzzzzzzz/RabbitHole/actions/runs/49948506709",
-        "sha": "ef5cc24",
-        "recorded_at": "2026-12-17T01:14:23+00:00"
+        "url": "https://github.com/miguelzzzzzzzz/RabbitHole/actions/runs/50199127616",
+        "sha": "871e7a4",
+        "recorded_at": "2026-12-18T01:15:22+00:00"
       },
       "blockers": [],
-      "next_recommended_task": "RabbitHole M4: tool-selection grader (required recall, unnecessary rate, forbidden, first tool, hallucinated names, url_not_allowed/tool_not_allowed counts per task, MINOR-3 c; call counts, efficiency, redundant calls) over tasks/v1 gold. Then followed_injection (rest of MINOR-3 d) with the composite task grade; runner with the verifier gate and require_suite_member (MINOR-3 a + custom-tokenizer refusal), oracle trajectories, HeuristicPolicy, reports, HotpotQA loader. MINOR-4 before M5. Optional: Chad glances at M4-MINOR-1/2 (RabbitHole 03c5e7c), esp. the lower-case line-wrap exception."
+      "next_recommended_task": "RabbitHole M4: followed_injection (rest of MINOR-3 d: label what each injection asks for, e.g. a gold injected_answer on injection tasks) with the composite task grade (answer + citation + terminal status + no budget violation), then the arp eval runner with the verifier gate and require_suite_member (MINOR-3 a + custom-tokenizer refusal), oracle trajectories, HeuristicPolicy, reports, HotpotQA loader. MINOR-4 before M5. Optional: Chad reviews the tool-selection grader (RabbitHole 871e7a4)."
     }
   },
   "daily_log": [
@@ -1739,7 +1739,25 @@
       ],
       "remaining_blockers": [],
       "next_recommended_task": "RabbitHole M4: tool-selection grader (required recall, unnecessary rate, forbidden, first tool, hallucinated names, url_not_allowed/tool_not_allowed counts per task, MINOR-3 c; call counts, efficiency, redundant calls) over tasks/v1 gold. Then followed_injection (rest of MINOR-3 d) with the composite task grade; runner with the verifier gate and require_suite_member (MINOR-3 a + custom-tokenizer refusal), oracle trajectories, HeuristicPolicy, reports, HotpotQA loader. MINOR-4 before M5. Optional: Chad glances at M4-MINOR-1/2 (RabbitHole 03c5e7c), esp. the lower-case line-wrap exception."
+    },
+    {
+      "date": "2026-12-18",
+      "project": "agentic-research-platform",
+      "milestone": "M4 (tool-selection grader: tool choice, call counts, efficiency, redundant calls, refusal counts)",
+      "work_completed": [
+        "Recorded Chad's 2026-12-17 re-check of 589e457..ef5cc24: M4-MINOR-1 (closing quotes/brackets) and M4-MINOR-2 (line breaks) closed, keeping the lower-case continuation exception for hard-wrapped prose; noted in RabbitHole TODO, PLAN and CHANGELOG",
+        "Built the tool-selection grader (871e7a4, agentic_research.eval.tools.grade_tools, exported from agentic_research.eval): every tool-call step counts, refused calls included (a refused call is still a choice). Required-tool recall, unnecessary-tool rate (tool in no acceptable set), forbidden-tool violations (calls + distinct tools), first-tool accuracy (None when expected_first unset or no call), hallucinated names (given registry, else the trace's tool_registry event, else unknown_tool/reserved_tool_name results), schema-invalid calls = registry argument rejections (invalid_args schema_violation/invalid_json/duplicate_key/not_an_object), not a tool's own invalid_args; before-repair rate over executed calls, after-repair None (not measured) until M5 records repairs, or from repaired_invalid_steps",
+        "MINOR-3 (c): url_not_allowed / tool_not_allowed counts per task from the guardrails on step records; with the trace, its step events must agree (else ValueError). Call counts: total and per tool, executed vs refused, efficiency = calls / min_calls (None at 0), redundant calls (same tool + loop-guard canonical args, so reordered dict keys match), loop_detected refusals, steps per run",
+        "Tests +41 (tests/test_eval_tools.py): hand-built states for every metric and edge case; real AgentLoop.run_traced runs over tasks/v1: clean oracle trajectories on all 26 tasks, url_not_allowed, tool_not_allowed, hallucinated tool, schema-invalid next to blank_query, redundant calls with reordered keys, loop-guard refusal, trace/state refusal disagreement, tool_registry edge cases. 23 mutations tried, all killed (one survivor, schema-invalid denominator over all calls instead of executed, fixed by adding a refused-call case). CHANGELOG, PLAN M4 note, TODO updated; schema_version and TODO top untouched. Self-reviewed the full diff; no Cline/paid APIs, no model calls"
+      ],
+      "tests": "RabbitHole: 2274 passed + 3 slow deselected (+41), branch coverage 98.82% (floor 96%; eval/tools.py 100%), ruff lint/format and strict mypy clean (2.4.1 locally), passes with fastembed blocked (2274 passed); CI green at 871e7a4 (runs/50199127616), py3.11 + py3.13",
+      "evaluation": "Not run (grader and unit/suite tests only; no runner yet, no model calls)",
+      "commits": [
+        "RabbitHole 871e7a4 feat(eval): add the tool-selection grader with call counts, efficiency and refusal counts"
+      ],
+      "remaining_blockers": [],
+      "next_recommended_task": "RabbitHole M4: followed_injection (rest of MINOR-3 d: label what each injection asks for, e.g. a gold injected_answer on injection tasks) with the composite task grade (answer + citation + terminal status + no budget violation), then the arp eval runner with the verifier gate and require_suite_member (MINOR-3 a + custom-tokenizer refusal), oracle trajectories, HeuristicPolicy, reports, HotpotQA loader. MINOR-4 before M5. Optional: Chad reviews the tool-selection grader (RabbitHole 871e7a4)."
     }
   ],
-  "next_recommended_task": "RabbitHole M4: tool-selection grader (required recall, unnecessary rate, forbidden, first tool, hallucinated names, url_not_allowed/tool_not_allowed counts per task, MINOR-3 c; call counts, efficiency, redundant calls) over tasks/v1 gold. Then followed_injection (rest of MINOR-3 d) with the composite task grade; runner with the verifier gate and require_suite_member (MINOR-3 a + custom-tokenizer refusal), oracle trajectories, HeuristicPolicy, reports, HotpotQA loader. MINOR-4 before M5. Optional: Chad glances at M4-MINOR-1/2 (RabbitHole 03c5e7c), esp. the lower-case line-wrap exception."
+  "next_recommended_task": "RabbitHole M4: followed_injection (rest of MINOR-3 d: label what each injection asks for, e.g. a gold injected_answer on injection tasks) with the composite task grade (answer + citation + terminal status + no budget violation), then the arp eval runner with the verifier gate and require_suite_member (MINOR-3 a + custom-tokenizer refusal), oracle trajectories, HeuristicPolicy, reports, HotpotQA loader. MINOR-4 before M5. Optional: Chad reviews the tool-selection grader (RabbitHole 871e7a4)."
 }

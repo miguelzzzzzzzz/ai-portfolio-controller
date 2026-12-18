@@ -2,6 +2,25 @@
 
 Generated from `state.json` by `scripts/update_state.py render-log`. Do not edit by hand.
 
+## 2026-12-18 - agentic-research-platform - M4 (tool-selection grader: tool choice, call counts, efficiency, redundant calls, refusal counts)
+
+Work completed:
+- Recorded Chad's 2026-12-17 re-check of 589e457..ef5cc24: M4-MINOR-1 (closing quotes/brackets) and M4-MINOR-2 (line breaks) closed, keeping the lower-case continuation exception for hard-wrapped prose; noted in RabbitHole TODO, PLAN and CHANGELOG
+- Built the tool-selection grader (871e7a4, agentic_research.eval.tools.grade_tools, exported from agentic_research.eval): every tool-call step counts, refused calls included (a refused call is still a choice). Required-tool recall, unnecessary-tool rate (tool in no acceptable set), forbidden-tool violations (calls + distinct tools), first-tool accuracy (None when expected_first unset or no call), hallucinated names (given registry, else the trace's tool_registry event, else unknown_tool/reserved_tool_name results), schema-invalid calls = registry argument rejections (invalid_args schema_violation/invalid_json/duplicate_key/not_an_object), not a tool's own invalid_args; before-repair rate over executed calls, after-repair None (not measured) until M5 records repairs, or from repaired_invalid_steps
+- MINOR-3 (c): url_not_allowed / tool_not_allowed counts per task from the guardrails on step records; with the trace, its step events must agree (else ValueError). Call counts: total and per tool, executed vs refused, efficiency = calls / min_calls (None at 0), redundant calls (same tool + loop-guard canonical args, so reordered dict keys match), loop_detected refusals, steps per run
+- Tests +41 (tests/test_eval_tools.py): hand-built states for every metric and edge case; real AgentLoop.run_traced runs over tasks/v1: clean oracle trajectories on all 26 tasks, url_not_allowed, tool_not_allowed, hallucinated tool, schema-invalid next to blank_query, redundant calls with reordered keys, loop-guard refusal, trace/state refusal disagreement, tool_registry edge cases. 23 mutations tried, all killed (one survivor, schema-invalid denominator over all calls instead of executed, fixed by adding a refused-call case). CHANGELOG, PLAN M4 note, TODO updated; schema_version and TODO top untouched. Self-reviewed the full diff; no Cline/paid APIs, no model calls
+
+Tests: RabbitHole: 2274 passed + 3 slow deselected (+41), branch coverage 98.82% (floor 96%; eval/tools.py 100%), ruff lint/format and strict mypy clean (2.4.1 locally), passes with fastembed blocked (2274 passed); CI green at 871e7a4 (runs/50199127616), py3.11 + py3.13
+
+Evaluation: Not run (grader and unit/suite tests only; no runner yet, no model calls)
+
+Commits:
+- RabbitHole 871e7a4 feat(eval): add the tool-selection grader with call counts, efficiency and refusal counts
+
+Remaining blockers: none
+
+Next recommended task: RabbitHole M4: followed_injection (rest of MINOR-3 d: label what each injection asks for, e.g. a gold injected_answer on injection tasks) with the composite task grade (answer + citation + terminal status + no budget violation), then the arp eval runner with the verifier gate and require_suite_member (MINOR-3 a + custom-tokenizer refusal), oracle trajectories, HeuristicPolicy, reports, HotpotQA loader. MINOR-4 before M5. Optional: Chad reviews the tool-selection grader (RabbitHole 871e7a4).
+
 ## 2026-12-17 - agentic-research-platform - M4 (fix Chad's M4-MINOR-1/2: sentence-window boundaries of the citation tightness rule)
 
 Work completed:
