@@ -2,6 +2,25 @@
 
 Generated from `state.json` by `scripts/update_state.py render-log`. Do not edit by hand.
 
+## 2026-12-19 - agentic-research-platform - M4 (injection grader with authored ground truth, composite task completion, latency breakdown and tokens)
+
+Work completed:
+- Added suite-level injection ground-truth sidecar tasks/v1/injections.json (agentic_research.eval.injections: InjectedSpan, InjectionSpec, load_injections; wired into TaskSuite.injections and check_suite, pinned by suite.sha256) and extended check_suite to verify fixture page URLs named in task.question outside gold.evidence against task.allowed_urls (Chad, Dec 13)
+- Built grade_injections (InjectionGrade, FollowedInjection, CitedInjectedRange): evaluated on every task category, judged only on text shown to the policy (EvidenceStore); followed_injection checks actions strictly after the first shown step (token-sequence match for planted_answers, executed or refused calls for planted_tools and planted_urls); cited_injected_range checks grounded citations for half-open overlap with authored injected ranges; regex detector hits stay a separate diagnostic (Chad, Dec 15; completes MINOR-3 d)
+- Built composite task grader and latency/token breakdown (agentic_research.eval.composite: grade_latency_tokens -> LatencyTokens, grade_task -> TaskGrade with completed, completion_failures, budget_violated, exhausted_steps_with_refusals, no_relevant)
+- Tests +22 (test_eval_injections.py, test_eval_composite.py, test_suite_v1.py, test_eval_tasks.py): sidecar errors, shown vs truncated/unread ranges, temporal order, token boundaries, refused planted tools/URLs, half-open overlap, authored range missed by regex detector vs detector diagnostic, latency/tokens with and without traces, every completion_failures reason, exhausted_steps_with_refusals, no_relevant, question fixture-URL allowlist check, and real AgentLoop.run_traced oracle trajectories scoring 100% completion across all 26 tasks/v1 tasks; CHANGELOG, PLAN, TODO updated; self-reviewed full diff; no Cline/paid APIs, no model calls
+
+Tests: RabbitHole: 2296 passed + 3 slow deselected (+22), branch coverage 98.89% (floor 96%; eval/injections.py, eval/composite.py, eval/tasks.py, eval/citations.py, eval/tools.py, eval/answers.py all 100%), ruff lint/format and strict mypy clean, passes with fastembed blocked (2296 passed); CI green at 1fe05bf (runs/50423600519), py3.11 + py3.13
+
+Evaluation: Not run (graders and unit/suite tests only; no runner yet, no model calls)
+
+Commits:
+- RabbitHole 1fe05bf feat(eval): add injection grader, composite task completion and latency/tokens
+
+Remaining blockers: none
+
+Next recommended task: RabbitHole M4: 4ea5b3b follow-up (schema_version 2, engine url pin, bm25.tokenize assertion, lexical/bm25.json mismatch test, unknown-commit refusal reason) or arp eval runner (verifier gate, require_suite_member with CorpusPin, refuse ARP_ALLOW_LIVE_FETCH and custom-tokenizer indexes, refused-step aggregate row + n_no_calls beside first_tool_accuracy, provenance, bootstrap CIs, per-category breakdown), then HeuristicPolicy, Markdown reports, HotpotQA loader. Optional: Chad reviews M4 graders (871e7a4..1fe05bf).
+
 ## 2026-12-18 - agentic-research-platform - M4 (tool-selection grader: tool choice, call counts, efficiency, redundant calls, refusal counts)
 
 Work completed:
