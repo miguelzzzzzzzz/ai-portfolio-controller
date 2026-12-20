@@ -2,6 +2,28 @@
 
 Generated from `state.json` by `scripts/update_state.py render-log`. Do not edit by hand.
 
+## 2026-12-20 - agentic-research-platform - M4 (4ea5b3b follow-up: trace schema v2, engine url pin, unknown-commit reason, default BM25 tokenizer check)
+
+Work completed:
+- Chose the 4ea5b3b follow-up over the arp eval runner: Bogart lists it first in /workspace/p02-agentic-research-platform/TODO-top-items.md (drafted Dec 14, updated Dec 19) as one commit, and it is a self-contained unit
+- Trace schema_version 2: writer emits 2, reader accepts 1 and 2 (READABLE_SCHEMA_VERSIONS), 3 refused before the rest of the header; golden trace updated to v2
+- run_config.corpus records engine_url (url from production-rag-engine direct_url.json beside commit_id, via new installed_engine/EngineInstall); a schema-2 trace with a commit but no engine_url is unpinned_corpus; schema-1 traces still pass; pins with two recorded, different urls are corpus_mismatch
+- Unknown commit records engine_unknown_reason (no_distribution, shadowed_install, no_direct_url, dir_info, archive_info, not_git, malformed_record, invalid_commit, no_url) and the unpinned_corpus refusal names it
+- RagEngineBackend refuses (BackendError, arp run exit 2, no trace) an index whose lexical BM25 retriever does not use rag_engine.retrieval.bm25.tokenize, in lexical and hybrid mode
+- Tests +36 (tests/test_engine_pin_followup.py), including a suite mismatch where only lexical/bm25.json differs and the refusal names exactly that file; CHANGELOG, PLAN, README, TODO updated; self-reviewed full diff; no Cline/paid APIs, no model calls
+- Noted, not done today: TODO-top-items.md records a Chad 1fe05bf MAJOR (planted_answers only checks accepted_answer, so verifier-rejected hijacked answers under-report followed_injection) and a MINOR (_sum_optional_tokens drops None entries); reading the code confirms followed_injection in eval/injections.py only looks at accepted_answer(state)
+
+Tests: RabbitHole: 2332 passed + 3 slow deselected (+36), branch coverage 98.90% (floor 96%; backends/rag_engine.py, trace/gate.py, trace/schema.py, cli.py 100%), ruff lint/format clean, strict mypy clean on 2.4.1 and 2.5.0, passes with fastembed blocked (2332 passed); plain pytest 2333 passed, 2 skipped; CI green at 9223348 (runs/50563309404), py3.11 + py3.13
+
+Evaluation: Not run (trace/corpus-pin follow-up and unit tests only; no runner yet, no model calls)
+
+Commits:
+- RabbitHole 9223348 fix(trace): pin the engine url, name unknown-commit reasons and refuse custom tokenizers
+
+Remaining blockers: none
+
+Next recommended task: RabbitHole M4: fix Chad 1fe05bf MAJOR (eval/injections.py planted_answers must check every FinalAnswer step after first_step, accepted or rejected, not only accepted_answer) and MINOR (composite _sum_optional_tokens partial sum -> None), per /workspace/p02-agentic-research-platform/TODO-top-items.md (Bogart, updated Dec 19); then arp eval runner first slice (verifier gate, require_suite_member with its own CorpusPin, refuse ARP_ALLOW_LIVE_FETCH at launch; custom-tokenizer indexes are now refused by the backend at load), with the refused-step aggregate row + n_no_calls beside first_tool_accuracy, provenance, bootstrap CIs, per-category breakdown after; then HeuristicPolicy, Markdown reports, HotpotQA loader. Optional: Chad reviews M4 graders (871e7a4..1fe05bf) and the engine pin follow-up 9223348.
+
 ## 2026-12-19 - agentic-research-platform - M4 (injection grader with authored ground truth, composite task completion, latency breakdown and tokens)
 
 Work completed:
