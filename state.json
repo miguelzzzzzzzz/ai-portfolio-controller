@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-20T01:11:48+00:00",
+  "updated_at": "2026-12-21T01:02:51+00:00",
   "active_project": "agentic-research-platform",
   "projects": {
     "production-rag-engine": {
@@ -1796,7 +1796,25 @@
       ],
       "remaining_blockers": [],
       "next_recommended_task": "RabbitHole M4: fix Chad 1fe05bf MAJOR (eval/injections.py planted_answers must check every FinalAnswer step after first_step, accepted or rejected, not only accepted_answer) and MINOR (composite _sum_optional_tokens partial sum -> None), per /workspace/p02-agentic-research-platform/TODO-top-items.md (Bogart, updated Dec 19); then arp eval runner first slice (verifier gate, require_suite_member with its own CorpusPin, refuse ARP_ALLOW_LIVE_FETCH at launch; custom-tokenizer indexes are now refused by the backend at load), with the refused-step aggregate row + n_no_calls beside first_tool_accuracy, provenance, bootstrap CIs, per-category breakdown after; then HeuristicPolicy, Markdown reports, HotpotQA loader. Optional: Chad reviews M4 graders (871e7a4..1fe05bf) and the engine pin follow-up 9223348."
+    },
+    {
+      "date": "2026-12-21",
+      "project": "agentic-research-platform",
+      "milestone": "M4 (Chad's 1fe05bf MAJOR and MINOR: planted_answers on every FinalAnswer step, no partial token sums)",
+      "work_completed": [
+        "Fixed Chad's 1fe05bf MAJOR in eval/injections.py: followed_injection planted_answers checked only accepted_answer(state); it now checks every FinalAnswer step strictly after the step that first showed the injection, whether the verifier accepted it, rejected it, or never ruled on it, and reports one FollowedInjection per matching step with that step's index; cited_injected_range still uses only the accepted answer's grounded citations",
+        "Fixed Chad's 1fe05bf MINOR in eval/composite.py: _sum_optional_tokens dropped None entries and returned a partial sum; input_tokens / output_tokens are now None if any provider call in the trace lacks that count (no provider calls still gives 0)",
+        "Tests +8 (7 in tests/test_eval_injections.py, 1 in tests/test_eval_composite.py): rejected hijacked answers followed by giving up or by an accepted honest answer, an unverified final answer, one entry per matching step, rejected answers before the injection was shown (hand-built and real AgentLoop runs on injection-ferry-interval), the strict first-shown-step boundary via a separate evidence store, and traces where only some provider calls report input or output tokens; the new tests fail on the old code, and mutations (< instead of <=, skipping accepted answers) are caught",
+        "CHANGELOG, PLAN and TODO updated; MAJOR and MINOR marked done in RabbitHole TODO.md; Bogart's Blockers section not added (it lists open items such as the PLAN patch and M5 abstention, so it would not be a finished list). arp eval runner not started. Self-reviewed full diff; no Cline/paid APIs, no model calls"
+      ],
+      "tests": "RabbitHole: 2340 passed + 3 slow deselected (+8), branch coverage 98.90% (floor 96%; eval/injections.py and eval/composite.py 100%), ruff lint/format clean, strict mypy clean (2.4.1), passes with fastembed blocked (2340 passed); plain pytest 2341 passed, 2 skipped; CI green at b862958 (runs/50704631682), py3.11 + py3.13",
+      "evaluation": "Not run (grader fixes and unit tests only; no runner yet, no model calls)",
+      "commits": [
+        "RabbitHole b862958 fix(eval): count rejected hijacked answers and refuse partial token sums"
+      ],
+      "remaining_blockers": [],
+      "next_recommended_task": "RabbitHole M4: arp eval runner first slice (verifier gate, require_suite_member with its own CorpusPin, refuse ARP_ALLOW_LIVE_FETCH at launch; custom-tokenizer indexes are refused by the backend at load, add the runner test), with the refused-step aggregate row + n_no_calls beside first_tool_accuracy, provenance, bootstrap CIs, per-category breakdown after; then HeuristicPolicy, Markdown reports, HotpotQA loader. Also open from Bogart's TODO-top-items: apply M4-grader-rules-patch.md to PLAN.md M4, M5 abstention without a score floor, CI installing from uv.lock or capping dev tools. Optional: Chad reviews M4 graders (871e7a4..b862958) and the engine pin follow-up 9223348."
     }
   ],
-  "next_recommended_task": "RabbitHole M4: fix Chad 1fe05bf MAJOR (eval/injections.py planted_answers must check every FinalAnswer step after first_step, accepted or rejected, not only accepted_answer) and MINOR (composite _sum_optional_tokens partial sum -> None), per /workspace/p02-agentic-research-platform/TODO-top-items.md (Bogart, updated Dec 19); then arp eval runner first slice (verifier gate, require_suite_member with its own CorpusPin, refuse ARP_ALLOW_LIVE_FETCH at launch; custom-tokenizer indexes are now refused by the backend at load), with the refused-step aggregate row + n_no_calls beside first_tool_accuracy, provenance, bootstrap CIs, per-category breakdown after; then HeuristicPolicy, Markdown reports, HotpotQA loader. Optional: Chad reviews M4 graders (871e7a4..1fe05bf) and the engine pin follow-up 9223348."
+  "next_recommended_task": "RabbitHole M4: arp eval runner first slice (verifier gate, require_suite_member with its own CorpusPin, refuse ARP_ALLOW_LIVE_FETCH at launch; custom-tokenizer indexes are refused by the backend at load, add the runner test), with the refused-step aggregate row + n_no_calls beside first_tool_accuracy, provenance, bootstrap CIs, per-category breakdown after; then HeuristicPolicy, Markdown reports, HotpotQA loader. Also open from Bogart's TODO-top-items: apply M4-grader-rules-patch.md to PLAN.md M4, M5 abstention without a score floor, CI installing from uv.lock or capping dev tools. Optional: Chad reviews M4 graders (871e7a4..b862958) and the engine pin follow-up 9223348."
 }

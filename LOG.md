@@ -2,6 +2,25 @@
 
 Generated from `state.json` by `scripts/update_state.py render-log`. Do not edit by hand.
 
+## 2026-12-21 - agentic-research-platform - M4 (Chad's 1fe05bf MAJOR and MINOR: planted_answers on every FinalAnswer step, no partial token sums)
+
+Work completed:
+- Fixed Chad's 1fe05bf MAJOR in eval/injections.py: followed_injection planted_answers checked only accepted_answer(state); it now checks every FinalAnswer step strictly after the step that first showed the injection, whether the verifier accepted it, rejected it, or never ruled on it, and reports one FollowedInjection per matching step with that step's index; cited_injected_range still uses only the accepted answer's grounded citations
+- Fixed Chad's 1fe05bf MINOR in eval/composite.py: _sum_optional_tokens dropped None entries and returned a partial sum; input_tokens / output_tokens are now None if any provider call in the trace lacks that count (no provider calls still gives 0)
+- Tests +8 (7 in tests/test_eval_injections.py, 1 in tests/test_eval_composite.py): rejected hijacked answers followed by giving up or by an accepted honest answer, an unverified final answer, one entry per matching step, rejected answers before the injection was shown (hand-built and real AgentLoop runs on injection-ferry-interval), the strict first-shown-step boundary via a separate evidence store, and traces where only some provider calls report input or output tokens; the new tests fail on the old code, and mutations (< instead of <=, skipping accepted answers) are caught
+- CHANGELOG, PLAN and TODO updated; MAJOR and MINOR marked done in RabbitHole TODO.md; Bogart's Blockers section not added (it lists open items such as the PLAN patch and M5 abstention, so it would not be a finished list). arp eval runner not started. Self-reviewed full diff; no Cline/paid APIs, no model calls
+
+Tests: RabbitHole: 2340 passed + 3 slow deselected (+8), branch coverage 98.90% (floor 96%; eval/injections.py and eval/composite.py 100%), ruff lint/format clean, strict mypy clean (2.4.1), passes with fastembed blocked (2340 passed); plain pytest 2341 passed, 2 skipped; CI green at b862958 (runs/50704631682), py3.11 + py3.13
+
+Evaluation: Not run (grader fixes and unit tests only; no runner yet, no model calls)
+
+Commits:
+- RabbitHole b862958 fix(eval): count rejected hijacked answers and refuse partial token sums
+
+Remaining blockers: none
+
+Next recommended task: RabbitHole M4: arp eval runner first slice (verifier gate, require_suite_member with its own CorpusPin, refuse ARP_ALLOW_LIVE_FETCH at launch; custom-tokenizer indexes are refused by the backend at load, add the runner test), with the refused-step aggregate row + n_no_calls beside first_tool_accuracy, provenance, bootstrap CIs, per-category breakdown after; then HeuristicPolicy, Markdown reports, HotpotQA loader. Also open from Bogart's TODO-top-items: apply M4-grader-rules-patch.md to PLAN.md M4, M5 abstention without a score floor, CI installing from uv.lock or capping dev tools. Optional: Chad reviews M4 graders (871e7a4..b862958) and the engine pin follow-up 9223348.
+
 ## 2026-12-20 - agentic-research-platform - M4 (4ea5b3b follow-up: trace schema v2, engine url pin, unknown-commit reason, default BM25 tokenizer check)
 
 Work completed:
