@@ -2,6 +2,26 @@
 
 Generated from `state.json` by `scripts/update_state.py render-log`. Do not edit by hand.
 
+## 2026-12-22 - agentic-research-platform - M4 (arp eval runner first slice: oracle mode, verifier gate, corpus pin, live-fetch and custom-tokenizer launch refusals)
+
+Work completed:
+- Added arp eval --suite DIR --mode oracle --split {dev,test,all} --index DIR (eval/runner.py): every task of the split runs through a real AgentLoop with the citation verifier and is graded with grade_task; the oracle trajectory is derived from each task's gold labels because tasks/v1 stores no trajectory files, so this checks the harness and graders, not a policy
+- Verifier gate: require_citations_verified then require_suite_member(trace, expected) on every trace, with expected the CorpusPin of the backend and fetch_url the runner loaded itself; refused traces become flagged rows with their GateRefusal code and no grade (exit 1)
+- Launch refusals (exit 2, no report): ARP_ALLOW_LIVE_FETCH on or unclear (MINOR-3 a), an index the backend refuses including a custom-tokenizer index (runner test added), unreadable or stale pages, a suite that does not fit the index/tools/pages, an unpinnable index
+- Report arp-eval-first-slice: suite name and sha256, mode, split, the runner's corpus pin, per-task grades, flagged rows, counts n_tasks/n_scored/n_flagged/n_completed. Aggregates (exhausted_steps_with_refusals row, first_tool_accuracy denominator / n_no_calls, n_no_relevant), provenance, bootstrap CIs, per-category breakdown and smoke-only left for the next cycle; no report committed
+- Tests +29 (tests/test_eval_runner.py): oracle over all 26 tasks and per split, live-fetch refusal, custom-tokenizer index through the runner, accept-all traces and traces without run_config flagged, run_config not first flagged, one trace from another chunking flagged corpus_mismatch, all traces swapped for another index's traces flagged; README, CHANGELOG, PLAN, TODO updated; self-reviewed full diff; no Cline/paid APIs, no model calls
+
+Tests: RabbitHole: 2369 passed + 3 slow deselected (+29), branch coverage 98.90% (floor 96%; eval/runner.py 99%, cli.py 100%), ruff lint/format clean, strict mypy clean (2.4.1), passes with fastembed blocked (2369 passed); plain pytest 2370 passed, 2 skipped; CI green at 74d812f (runs/50941509865), py3.11 + py3.13
+
+Evaluation: Executed on the box: arp eval --suite tasks/v1 --mode oracle --split all over an index of tasks/v1/corpus built with rag-engine index --embedder hashing scored 26 of 26 tasks, 0 flagged, 26 completed; every graded answer correct and every answered task had citation validity, groundedness, support precision/recall and tightness 1.0 (harness check, not a committed report; no model calls)
+
+Commits:
+- RabbitHole 74d812f feat(eval): add the arp eval runner first slice in oracle mode
+
+Remaining blockers: none
+
+Next recommended task: RabbitHole M4: arp eval runner second slice: aggregates with n (exhausted_steps_with_refusals as its own row, denominator or n_no_calls beside first_tool_accuracy, n_no_relevant exclusion), provenance (git_sha, dirty_tree, hardware, timestamp), bootstrap CIs, per-category breakdown, smoke-only label, and the CI assertion that oracle scores 100% on every grader (needs an index built in CI); then HeuristicPolicy, Markdown reports, HotpotQA loader. Also open from Bogart's TODO-top-items: apply M4-grader-rules-patch.md to PLAN.md M4, M5 abstention without a score floor, CI installing from uv.lock or capping dev tools. Optional: Chad reviews M4 graders (871e7a4..b862958) and the arp eval runner first slice 74d812f.
+
 ## 2026-12-21 - agentic-research-platform - M4 (Chad's 1fe05bf MAJOR and MINOR: planted_answers on every FinalAnswer step, no partial token sums)
 
 Work completed:
