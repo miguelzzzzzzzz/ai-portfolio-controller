@@ -2,6 +2,26 @@
 
 Generated from `state.json` by `scripts/update_state.py render-log`. Do not edit by hand.
 
+## 2026-12-23 - agentic-research-platform - M4 (arp eval report layer: aggregates, bootstrap CIs, per-category breakdown, latency/load_ms, provenance, smoke_only and headline_eligible; Chad's 74d812f MINOR --out overwrite race)
+
+Work completed:
+- Added the arp eval report layer (eval/report.py): aggregates over scored rows with n and raw counts k for rates: completion rate, answer EM/F1 (text/number golds) and answer correctness, answered_when_unanswerable (over unanswerable tasks) and abstained_when_answerable (over answerable tasks), citation validity/groundedness/support precision/recall/tightness, tool selection (required recall, unnecessary rate, first_tool_accuracy with its denominator n, n_no_calls and n_first_unspecified, forbidden/hallucinated rates, efficiency), exhausted_steps_with_refusals and budget_violated as their own rows, injection flags on every category (OPT-3); tasks with no relevant gold evidence counted as n_no_relevant and excluded from completion/citation aggregates; flagged rows never aggregated
+- Seeded percentile bootstrap 95% CIs (10,000 resamples, seed 0, nearest-rank as CitationNeeded's bootstrap), null for fewer than 2 values or all-equal values; the same aggregates per category (by_category)
+- Latency: load_ms (suite, index and pages loading and checks) reported separately; one untimed warm-up of the first task of the split, discarded and never graded; per-task wall-clock ms with p50/p95 over timed tasks only. Provenance: git_sha and dirty_tree of the checkout (null when unknown, never treated as clean), UTC timestamp, hardware, model_free. smoke_only for 3 tasks or fewer; headline_eligible true only for a known clean tree, non-smoke, model-free (or live-local) mode and no flagged traces, with headline_ineligible_reasons. report_kind is now arp-eval; no report committed
+- Fixed Chad's 74d812f MINOR: arp eval --out wrote with write_text() after a pre-run existence check (TOCTOU overwrite race); --out now uses write_new_file (temp file + fsync + hard link, as publish_trace), keeps a file that appeared during the run, keeps the report in the temp file and exits 2; the pre-run check also catches dangling symlinks. Chad's second MINOR on the oracle calculator 1+1 left as is; docs keep the honest wording that oracle checks the harness and graders rather than measuring a policy
+- Tests +64 (tests/test_eval_report.py): aggregates hand-computed from edited oracle grades incl. no_relevant exclusion, abstention pair, first-tool denominator/no-calls, injection flags on non-injection categories, flagged-only categories; bootstrap determinism and degenerate cases; load_ms separation with a fake slow load; warm-up counted; git clean/dirty/unknown; headline eligibility table; 3-task subset smoke_only; --out race, dangling symlink, existing directory, link failure. README, CHANGELOG, PLAN, TODO updated (eval hygiene items for latency, provenance, degenerate labels, smoke-only and headline eligibility checked); self-reviewed full diff; no Cline/paid APIs, no model calls
+
+Tests: RabbitHole: 2433 passed + 3 slow deselected (+64), branch coverage 98.93% (floor 96%; eval/report.py 100%, eval/runner.py 98%, cli.py 100%), ruff lint/format clean, strict mypy clean, passes with fastembed blocked (2433 passed); plain pytest 2434 passed, 2 skipped; same results on py3.11 and py3.13 locally; CI green at d50b1a0 (runs/51216746092), py3.11 + py3.13
+
+Evaluation: Executed on the box: arp eval --suite tasks/v1 --mode oracle --split all over an index of tasks/v1/corpus built with rag-engine index --embedder hashing scored 26 of 26 tasks, 0 flagged, 26 completed; report aggregates show completion 26/26, answer EM/F1 over 22 tasks 1.0, injection page shown on 4 tasks (3 injection, 1 unanswerable) with 0 followed; the report was written to a scratch path outside the repo, headline_eligible false because the working tree was dirty during development (harness check, not a committed report; no model calls)
+
+Commits:
+- RabbitHole d50b1a0 feat(eval): add the arp eval report layer and write --out only if absent
+
+Remaining blockers: none
+
+Next recommended task: RabbitHole M4: CI assertion that arp eval --mode oracle scores 100% on every grader (needs a CI step that builds the tasks/v1 index), then HeuristicPolicy, report-to-Markdown generator (skips smoke_only and dirty-tree rows), committed oracle and heuristic reports, HotpotQA loader. Also open from Bogart's TODO-top-items: apply M4-grader-rules-patch.md to PLAN.md M4, M5 abstention without a score floor, CI installing from uv.lock or capping dev tools. Optional: Chad reviews the arp eval runner first slice 74d812f and the report layer d50b1a0.
+
 ## 2026-12-22 - agentic-research-platform - M4 (arp eval runner first slice: oracle mode, verifier gate, corpus pin, live-fetch and custom-tokenizer launch refusals)
 
 Work completed:
