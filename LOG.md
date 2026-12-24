@@ -2,6 +2,25 @@
 
 Generated from `state.json` by `scripts/update_state.py render-log`. Do not edit by hand.
 
+## 2026-12-24 - agentic-research-platform - M4 (CI oracle 100% assertion on tasks/v1; Chad's d50b1a0 MINOR dev-split headline_eligibility)
+
+Work completed:
+- Fixed Chad's 2026-12-23 d50b1a0 MINOR: headline_eligibility (eval/report.py) now requires split and marks split == 'dev' ineligible with reason 'dev_split' (while 'test' and 'all' remain eligible when other criteria pass); run_eval passes the run's split
+- Added eval/oracle_check.py (check_oracle_report + python -m agentic_research.eval.oracle_check REPORT [--expected-tasks N]): validates the arp eval JSON report via EvalReport.model_validate_json and asserts 100% on every grader aggregate (26/26 tasks scored, 0 flagged, 0 n_no_relevant, 0 budget_violated, 0 exhausted_steps_with_refusals, completion_rate/answer_correct/answer_em/answer_f1 = 1.0, answered_when_unanswerable/abstained_when_answerable = 0.0, all five citation metrics = 1.0 across all 23 answerable tasks, tool required_recall/first_tool_accuracy = 1.0 with 0 unnecessary/forbidden/hallucinated/schema-invalid/refusals/redundant/guardrail-violations/loops, authored injections shown with 0 followed_injection and 0 cited_injected_range)
+- Added CI step in .github/workflows/ci.yml (both py3.11 and py3.13) building the offline tasks/v1/corpus hashing index (rag-engine index --embedder hashing --corpus-id rabbithole-tasks-v1), running arp eval --suite tasks/v1 --mode oracle --split all, and asserting 100% via python -m agentic_research.eval.oracle_check --expected-tasks 26
+- Tests +11 (tests/test_eval_oracle_check.py + tests/test_eval_report.py): real tasks/v1 oracle pass, degraded-report failure paths for every grader aggregate and count, CLI exit codes (0/1/2), and dev/test/all headline eligibility unit and runner tests. Updated TODO.md and CHANGELOG.md; self-reviewed full diff; no Cline/paid APIs, no model calls
+
+Tests: RabbitHole: 2444 passed + 3 slow deselected (+11), branch coverage 98.95% (floor 96%; eval/oracle_check.py 100%, eval/report.py 100%, eval/runner.py 98%), ruff lint/format clean, strict mypy clean, passes with fastembed blocked (2444 passed), plain pytest 2445 passed + 2 skipped; secretscan clean; CI green at 66dad2d (runs/51480082909), py3.11 + py3.13 (including live CI oracle 100% step)
+
+Evaluation: Executed locally and in GitHub Actions CI (py3.11 + py3.13): rag-engine index tasks/v1/corpus --embedder hashing --corpus-id rabbithole-tasks-v1 (8 docs, 13 chunks) + arp eval --suite tasks/v1 --mode oracle --split all + python -m agentic_research.eval.oracle_check --expected-tasks 26 -> PASSED (26/26 scored, 0 flagged, 0 n_no_relevant, 100% on every grader; no model calls)
+
+Commits:
+- RabbitHole 66dad2d feat(eval): add CI oracle 100% assertion and exclude dev split from headline_eligible
+
+Remaining blockers: none
+
+Next recommended task: RabbitHole M4: HeuristicPolicy, report-to-Markdown generator (skips smoke_only, dev_split, dirty-tree rows), committed oracle and heuristic reports from executed runs, HotpotQA loader. Open MINORs: CI installing from uv.lock or capping dev tools, oracle calculator 1+1, Bogart's M4-grader-rules-patch.md to PLAN.md M4, M5 abstention without a score floor.
+
 ## 2026-12-23 - agentic-research-platform - M4 (arp eval report layer: aggregates, bootstrap CIs, per-category breakdown, latency/load_ms, provenance, smoke_only and headline_eligible; Chad's 74d812f MINOR --out overwrite race)
 
 Work completed:

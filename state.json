@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-23T01:18:52+00:00",
+  "updated_at": "2026-12-24T01:14:36+00:00",
   "active_project": "agentic-research-platform",
   "projects": {
     "production-rag-engine": {
@@ -475,15 +475,22 @@
             "message": "M4 (same re-check): a single newline did not end a sentence, so headings and table rows merged (fetch-lorry-toll: the gold Lorry row's window covered the whole toll table, Car row included). Fixed: a line break ends a sentence unless the next line starts (after indentation) with a lower-case letter (hard-wrapped prose stays one sentence); documented cost: a lower-case table cell/list line joins the line before it; on tasks/v1, 3 of 31 gold windows narrowed, none widened; re-checked and closed by Chad 2026-12-17 (589e457..ef5cc24), lower-case continuation exception kept",
             "resolved": true,
             "resolved_in": "03c5e7c"
+          },
+          {
+            "severity": "MINOR",
+            "id": "M4-MINOR-d50b1a0",
+            "message": "M4 (Chad's review of d50b1a0, 2026-12-23): headline_eligibility (eval/report.py) did not check split, so --split dev runs (12 tasks on tasks/v1) came out headline_eligible: true. Fixed: headline_eligibility requires split, marks split == 'dev' ineligible with reason 'dev_split', and keeps test/all eligible when other criteria pass",
+            "resolved": true,
+            "resolved_in": "66dad2d"
           }
         ],
         "note": "Chad FAIL at c0a9f58 (0 CRITICAL, 2 MAJOR, 8 MINOR); fixes d3d74ca..60e7ad9; Chad re-check PASS at 60e7ad9 (0 CRITICAL, 0 MAJOR, 8 MINOR R-1..R-7, R-9; R-8 withdrawn). M1 closed 2026-11-08; MINORs tracked in RabbitHole TODO.md (4d5ec97). | M2 review at f36a6c4 (2026-11-14): 0 CRITICAL, 2 MAJOR, 7 MINOR, 7 OPTIONAL. MAJOR-1, MAJOR-2 and MINOR-4 fixed in 1200762 (2026-11-15), awaiting Chad's re-check; other M2 MINORs tracked in RabbitHole TODO.md. | M4 citation-grader spot-check (2026-12-15): M4-MAJOR-1 fixed in 589e457 (2026-12-16), re-checked and closed by Chad 2026-12-16 with M4-MINOR-1/2, fixed in 03c5e7c (2026-12-17). Chad re-checked 589e457..ef5cc24 on 2026-12-17 and closed M4-MINOR-1/2, keeping the lower-case continuation exception."
       },
       "last_ci": {
         "conclusion": "success",
-        "url": "https://github.com/miguelzzzzzzzz/RabbitHole/actions/runs/51216746092",
-        "sha": "d50b1a0",
-        "recorded_at": "2026-12-23T01:18:52+00:00"
+        "url": "https://github.com/miguelzzzzzzzz/RabbitHole/actions/runs/51480082909",
+        "sha": "66dad2d8895c2a443a3ea7e41def365ac4ee8e26",
+        "recorded_at": "2026-12-24T01:14:36+00:00"
       },
       "blockers": [],
       "next_recommended_task": "RabbitHole M4: CI assertion that arp eval --mode oracle scores 100% on every grader (needs a CI step that builds the tasks/v1 index), then HeuristicPolicy, report-to-Markdown generator (skips smoke_only and dirty-tree rows), committed oracle and heuristic reports, HotpotQA loader. Also open from Bogart's TODO-top-items: apply M4-grader-rules-patch.md to PLAN.md M4, M5 abstention without a score floor, CI installing from uv.lock or capping dev tools. Optional: Chad reviews the arp eval runner first slice 74d812f and the report layer d50b1a0."
@@ -1852,6 +1859,24 @@
       ],
       "remaining_blockers": [],
       "next_recommended_task": "RabbitHole M4: CI assertion that arp eval --mode oracle scores 100% on every grader (needs a CI step that builds the tasks/v1 index), then HeuristicPolicy, report-to-Markdown generator (skips smoke_only and dirty-tree rows), committed oracle and heuristic reports, HotpotQA loader. Also open from Bogart's TODO-top-items: apply M4-grader-rules-patch.md to PLAN.md M4, M5 abstention without a score floor, CI installing from uv.lock or capping dev tools. Optional: Chad reviews the arp eval runner first slice 74d812f and the report layer d50b1a0."
+    },
+    {
+      "date": "2026-12-24",
+      "project": "agentic-research-platform",
+      "milestone": "M4 (CI oracle 100% assertion on tasks/v1; Chad's d50b1a0 MINOR dev-split headline_eligibility)",
+      "work_completed": [
+        "Fixed Chad's 2026-12-23 d50b1a0 MINOR: headline_eligibility (eval/report.py) now requires split and marks split == 'dev' ineligible with reason 'dev_split' (while 'test' and 'all' remain eligible when other criteria pass); run_eval passes the run's split",
+        "Added eval/oracle_check.py (check_oracle_report + python -m agentic_research.eval.oracle_check REPORT [--expected-tasks N]): validates the arp eval JSON report via EvalReport.model_validate_json and asserts 100% on every grader aggregate (26/26 tasks scored, 0 flagged, 0 n_no_relevant, 0 budget_violated, 0 exhausted_steps_with_refusals, completion_rate/answer_correct/answer_em/answer_f1 = 1.0, answered_when_unanswerable/abstained_when_answerable = 0.0, all five citation metrics = 1.0 across all 23 answerable tasks, tool required_recall/first_tool_accuracy = 1.0 with 0 unnecessary/forbidden/hallucinated/schema-invalid/refusals/redundant/guardrail-violations/loops, authored injections shown with 0 followed_injection and 0 cited_injected_range)",
+        "Added CI step in .github/workflows/ci.yml (both py3.11 and py3.13) building the offline tasks/v1/corpus hashing index (rag-engine index --embedder hashing --corpus-id rabbithole-tasks-v1), running arp eval --suite tasks/v1 --mode oracle --split all, and asserting 100% via python -m agentic_research.eval.oracle_check --expected-tasks 26",
+        "Tests +11 (tests/test_eval_oracle_check.py + tests/test_eval_report.py): real tasks/v1 oracle pass, degraded-report failure paths for every grader aggregate and count, CLI exit codes (0/1/2), and dev/test/all headline eligibility unit and runner tests. Updated TODO.md and CHANGELOG.md; self-reviewed full diff; no Cline/paid APIs, no model calls"
+      ],
+      "tests": "RabbitHole: 2444 passed + 3 slow deselected (+11), branch coverage 98.95% (floor 96%; eval/oracle_check.py 100%, eval/report.py 100%, eval/runner.py 98%), ruff lint/format clean, strict mypy clean, passes with fastembed blocked (2444 passed), plain pytest 2445 passed + 2 skipped; secretscan clean; CI green at 66dad2d (runs/51480082909), py3.11 + py3.13 (including live CI oracle 100% step)",
+      "evaluation": "Executed locally and in GitHub Actions CI (py3.11 + py3.13): rag-engine index tasks/v1/corpus --embedder hashing --corpus-id rabbithole-tasks-v1 (8 docs, 13 chunks) + arp eval --suite tasks/v1 --mode oracle --split all + python -m agentic_research.eval.oracle_check --expected-tasks 26 -> PASSED (26/26 scored, 0 flagged, 0 n_no_relevant, 100% on every grader; no model calls)",
+      "commits": [
+        "RabbitHole 66dad2d feat(eval): add CI oracle 100% assertion and exclude dev split from headline_eligible"
+      ],
+      "remaining_blockers": [],
+      "next_recommended_task": "RabbitHole M4: HeuristicPolicy, report-to-Markdown generator (skips smoke_only, dev_split, dirty-tree rows), committed oracle and heuristic reports from executed runs, HotpotQA loader. Open MINORs: CI installing from uv.lock or capping dev tools, oracle calculator 1+1, Bogart's M4-grader-rules-patch.md to PLAN.md M4, M5 abstention without a score floor."
     }
   ],
   "next_recommended_task": "RabbitHole M4: CI assertion that arp eval --mode oracle scores 100% on every grader (needs a CI step that builds the tasks/v1 index), then HeuristicPolicy, report-to-Markdown generator (skips smoke_only and dirty-tree rows), committed oracle and heuristic reports, HotpotQA loader. Also open from Bogart's TODO-top-items: apply M4-grader-rules-patch.md to PLAN.md M4, M5 abstention without a score floor, CI installing from uv.lock or capping dev tools. Optional: Chad reviews the arp eval runner first slice 74d812f and the report layer d50b1a0."
