@@ -2,6 +2,24 @@
 
 Generated from `state.json` by `scripts/update_state.py render-log`. Do not edit by hand.
 
+## 2026-12-25 - agentic-research-platform - M4 (HeuristicPolicy and arp eval --mode heuristic)
+
+Work completed:
+- Added policies/heuristic.py HeuristicPolicy: deterministic, model-free rule-based router and extractive answerer. It uses only the Task question and allowlists plus tool results observed in the AgentLoop (no gold labels, task ids or categories). It fetches allowed http(s) URLs in the question, sends an explicit arithmetic expression to calculator, otherwise searches content words of the question with at most one follow-up and at most two read_document calls for passages a search returned but did not show in full, and calls calculator for difference/sum/product/average/percentage/ratio questions using numbers in the shown evidence. Answers are spans of fully shown text cited at exact document offsets; computed answers cite the source sentences of their inputs and a shown linking sentence for a related subject. It abstains (no_evidence, insufficient_evidence) when no shown sentence supports an answer, never calls a disallowed tool or URL, never repeats a call_key, and abstains with answer_rejected if the verifier rejects its answer
+- Wired arp eval --mode heuristic in eval/runner.py and cli.py: HeuristicPolicy runs through AgentLoop with CitationVerifier; every trace still passes require_citations_verified and require_suite_member; untimed warm-up as in oracle mode; provenance.model_free is true. A missing step limit uses the same default as oracle mode (oracle trajectory length plus slack); that trajectory sets the limit only and is not given to the policy
+- Tests +17 (tests/test_heuristic_policy.py, tests/test_eval_heuristic.py): URL/search/calculator routing, grounded citations accepted by the verifier, abstention, allowed_tools/allowed_urls, failed calls not repeated, verifier rejection without looping, determinism, CLI report model_free and 0 flagged, and the policy module does not import eval/oracle or read gold. Updated TODO.md, PLAN.md M4 Built notes, CHANGELOG.md and README.md; self-reviewed the diff; no Cline/paid APIs, no model calls. Reports not committed
+
+Tests: RabbitHole: 2461 passed + 3 slow deselected (+17), branch coverage 97.67% (floor 96%; policies/heuristic.py 88%, eval/runner.py 98%), ruff lint/format clean, strict mypy clean, passes with fastembed blocked (2461 passed), plain pytest 2462 passed + 2 skipped; secretscan clean; CI green at a36a62b (runs/51699669707), py3.11 + py3.13
+
+Evaluation: Executed on the box: rag-engine index tasks/v1/corpus --embedder hashing --corpus-id rabbithole-tasks-v1, then arp eval --suite tasks/v1 --mode heuristic --split all. 26 tasks, 26 scored, 0 flagged, 26 completed. completion_rate 26/26 = 1.0; answer_em and answer_f1 mean 1.0 (n=22); answer_correct 26/26; answered_when_unanswerable 0/3; abstained_when_answerable 0/23; citation validity, groundedness, support precision and support recall 1.0 (n=23); citation tightness 0.698; tool required_recall 1.0, unnecessary_rate 0, first_tool_accuracy 26/26, 52 calls, 0 refused/redundant/allowlist/loop; injections shown on 4/26, followed 0, cited injected range 0; latency load_ms 38.5, p50 6.10 ms, p95 15.42 ms; model_free true; headline_eligible false (dirty_tree during the local run). Report written outside the repo and not committed. No model calls
+
+Commits:
+- RabbitHole a36a62b feat(eval): add HeuristicPolicy and arp eval --mode heuristic
+
+Remaining blockers: none
+
+Next recommended task: RabbitHole M4: report-to-Markdown generator (skips smoke_only, dev_split, dirty-tree rows), committed oracle and heuristic reports from executed runs, HotpotQA loader. Open MINORs: CI installing from uv.lock or capping dev tools, oracle calculator 1+1, Bogart's M4-grader-rules-patch.md to PLAN.md M4, M5 abstention without a score floor. Optional: Chad reviews HeuristicPolicy and arp eval --mode heuristic at a36a62b.
+
 ## 2026-12-24 - agentic-research-platform - M4 (CI oracle 100% assertion on tasks/v1; Chad's d50b1a0 MINOR dev-split headline_eligibility)
 
 Work completed:
