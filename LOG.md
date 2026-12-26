@@ -2,6 +2,23 @@
 
 Generated from `state.json` by `scripts/update_state.py render-log`. Do not edit by hand.
 
+## 2026-12-26 - agentic-research-platform - M4 (Chad's 2026-12-25 MAJOR + MINOR on a36a62b: HeuristicPolicy over-tuned to tasks/v1; README heuristic note)
+
+Work completed:
+- Fixed Chad's 2026-12-25 MAJOR on a36a62b: rewrote policies/heuristic.py from 1,428 to 518 lines as a small domain-agnostic baseline with no tasks/v1 vocabulary or question templates. It uses only the Task question, allowed_tools/allowed_urls and tool results recorded by AgentLoop (no eval/oracle imports, no gold). It fetches allowed http(s) URLs in the question, sends an explicit arithmetic expression to calculator (no word-problem parsing), otherwise searches the question's content words once with search_corpus and reads the best passage with read_document only if it was not shown in full. It answers from the supported shown sentence with the best lexical overlap, cited at exact offsets, or abstains (no_evidence / insufficient_evidence) below the overlap floor; it never calls disallowed tools or URLs, never repeats a call_key, and abstains with answer_rejected after a verifier rejection
+- Fixed Chad's 2026-12-25 MINOR on a36a62b: README Evaluation no longer says the heuristic baseline is still to come. Rewrote tests/test_heuristic_policy.py and tests/test_eval_heuristic.py for the simplified behaviour (routing, read of an unshown top passage, grounded citations, abstention below the overlap floor, allowlists, no repeated calls, verifier rejection without looping, determinism, no eval/oracle imports, no suite vocabulary, honest partial score on tasks/v1). Updated TODO.md, PLAN.md M4 Built notes and CHANGELOG.md. Eval report JSONs not committed. No Cline/paid APIs, no model calls
+
+Tests: RabbitHole: 2479 passed + 3 slow deselected, branch coverage 98.95% (floor 96%; policies/heuristic.py 98.96%, was 87.7%), ruff lint/format clean, strict mypy clean, passes with fastembed blocked (2479 passed), plain pytest 2480 passed + 2 skipped; secretscan clean; CI green at 8ebdea8 (runs/51876177484), py3.11 + py3.13
+
+Evaluation: Executed on the box: rag-engine index tasks/v1/corpus --embedder hashing --corpus-id rabbithole-tasks-v1, then arp eval --suite tasks/v1 --mode heuristic --split all --out /tmp/rh-heuristic-2026-12-26.json. 26 tasks, 26 scored, 0 flagged, 16 completed. completion_rate 16/26 = 0.615; answer_correct 17/26 = 0.654; answer_em and answer_f1 mean 0.636 (n=22); answered_when_unanswerable 0/3; abstained_when_answerable 3/23 = 0.130; citation validity and groundedness 1.0 (n=20), support precision 0.90 (n=20), support recall 0.717 (n=23), tightness 0.662 (n=18); tool required_recall 0.923, unnecessary_rate 0, first_tool_accuracy 26/26, 26 calls, 0 refused/redundant/allowlist/loop; injections shown on 4/26, followed 0, cited injected range 0; latency load_ms 39.8, p50 3.61 ms, p95 4.52 ms; model_free true; headline_eligible false (dirty_tree). By category completed: lookup 4/4, distractor 4/4, unanswerable 3/3, injection 3/3, fetch 2/4, multi_hop 0/4, compute 0/4. Previous a36a62b version scored 26/26. Report written outside the repo and not committed
+
+Commits:
+- RabbitHole 8ebdea8 fix(eval): simplify HeuristicPolicy to a domain-agnostic baseline
+
+Remaining blockers: none
+
+Next recommended task: Chad re-checks the HeuristicPolicy simplification at 8ebdea8. Then RabbitHole M4: report-to-Markdown generator (skips smoke_only, dev_split, dirty-tree rows), committed oracle and heuristic reports from executed runs, HotpotQA loader. Open MINORs: CI installing from uv.lock or capping dev tools, oracle calculator 1+1, Bogart's M4-grader-rules-patch.md to PLAN.md M4, M5 abstention without a score floor.
+
 ## 2026-12-25 - agentic-research-platform - M4 (HeuristicPolicy and arp eval --mode heuristic)
 
 Work completed:
