@@ -2,6 +2,24 @@
 
 Generated from `state.json` by `scripts/update_state.py render-log`. Do not edit by hand.
 
+## 2026-12-27 - agentic-research-platform - M4 (report-to-Markdown generator and committed oracle and heuristic reports)
+
+Work completed:
+- Added eval/markdown.py (python -m agentic_research.eval.markdown): renders comparable arp eval reports as Markdown tables with metrics, bootstrap CIs, per-category completion, latency and provenance. Recomputes eligibility and excludes smoke-only, dev-split, dirty or unknown-tree, flagged and other ineligible reports; verifies summaries against per-task rows; refuses comparisons across different suites, splits, corpus pins, task sets or commits. Supports stdout, write-only-if-absent --out, marked --readme updates and --check.
+- Committed unmodified reports from clean executed runs at 8ebdea8: evals/results/v1-oracle-20261227.json and evals/results/v1-heuristic-20261227.json; generated the README tables from them. README now states that the oracle sends the fixed expression 1+1 to the calculator. Added 30 tests in tests/test_eval_markdown.py. Fixed a CI failure on Python 3.13: exact comparison of recomputed aggregates rejected valid reports because Python 3.12+ sums floats differently; verification now allows only floating-point rounding. No Cline/paid APIs, no model calls.
+
+Tests: RabbitHole: 2509 passed + 3 slow deselected, branch coverage 98.99% (floor 96%; eval/markdown.py 100%), ruff lint/format clean, strict mypy clean, passes with fastembed blocked (2509 passed), tests/test_eval_markdown.py on Python 3.13: 30 passed; secretscan clean; CI failed at 8629167 (runs/52035651791, py3.13) and is green at 2cbaeda (runs/52036424201), py3.11 + py3.13
+
+Evaluation: Executed on the clean box checkout at 8ebdea8: rag-engine index tasks/v1/corpus --embedder hashing --corpus-id rabbithole-tasks-v1, then arp eval --suite tasks/v1 --split all in oracle and heuristic modes (lexical retrieval). Oracle: 26 tasks, 26 scored, 0 flagged, 26 completed; oracle_check passed. Heuristic: 26 tasks, 26 scored, 0 flagged, 16 completed (16/26 = 0.615). Latency p50/p95: oracle 3.81/6.75 ms, heuristic 3.67/4.66 ms. Both reports headline_eligible true and committed unchanged.
+
+Commits:
+- RabbitHole 8629167 feat(eval): generate Markdown claim tables and publish baseline reports
+- RabbitHole 2cbaeda fix(eval): allow floating-point rounding when verifying Markdown report data
+
+Remaining blockers: none
+
+Next recommended task: RabbitHole M4: HotpotQA loader (download script with pinned revision + sha256, seeded stratified sampler with committed ID lists, corpus builder with corpus_id=rabbithole-hotpotqa), then the remaining equal-depth retrieval reporting (n_retrieved vs k). Open MINORs: CI installing from uv.lock or capping dev tools, Bogart's M4-grader-rules-patch.md to PLAN.md M4, M5 abstention without a score floor. Optional: Chad reviews the Markdown generator and committed reports 8ebdea8..2cbaeda.
+
 ## 2026-12-26 - agentic-research-platform - M4 (Chad's 2026-12-25 MAJOR + MINOR on a36a62b: HeuristicPolicy over-tuned to tasks/v1; README heuristic note)
 
 Work completed:
