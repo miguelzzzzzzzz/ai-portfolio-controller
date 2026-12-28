@@ -2,6 +2,22 @@
 
 Generated from `state.json` by `scripts/update_state.py render-log`. Do not edit by hand.
 
+## 2026-12-28 - agentic-research-platform - M4 (HotpotQA loader: pinned download, stratified sampler and corpus builder)
+
+Work completed:
+- Added scripts/download_hotpotqa.py and eval/hotpotqa_download.py: downloads HotpotQA distractor validation Parquet from a pinned Hugging Face revision and verifies sha256, with the checksum-verified CMU JSON file as fallback on network errors. Added eval/hotpotqa.py: seeded sampler stratified by type and level, and a builder that pools and deduplicates paragraphs, maps gold sentences to normalized-text spans, and writes a task suite and format-2 index (corpus_id=rabbithole-hotpotqa). Committed initial ID lists in evals/data/ (10 dev, 20 test); no dataset contents committed. Added 61 tests in tests/test_hotpotqa.py. pyarrow is an optional hotpot extra and is included in dev. No Cline/paid APIs, no model calls.
+
+Tests: RabbitHole: 2570 passed + 3 slow deselected, branch coverage 99.00% (floor 96%), ruff lint/format clean, strict mypy clean, passes with fastembed blocked (2570 passed), tests/test_hotpotqa.py on Python 3.13: 61 passed; secretscan clean; CI green at 57e9448 (runs/52200717348), py3.11 + py3.13
+
+Evaluation: Executed on the clean box checkout at 57e9448: arp eval --suite .data/hotpotqa-v1/suite --mode oracle --split all --index .data/hotpotqa-v1/index (offline hashing index, lexical retrieval). Oracle: 30 tasks, 30 scored, 0 flagged, 30 completed. Report not committed. The existing oracle_check does not pass on this suite because it requires unanswerable and authored injection tasks. Before the commit, the loader parsed both the Hugging Face Parquet file and an archived copy of the CMU JSON file into the same 7405 questions; 18004 supporting sentences mapped to the expected normalized text, and 1 supporting fact in the full dataset refers to a missing sentence (not in the v1 subset). Live CMU download not verified: the CMU host did not respond.
+
+Commits:
+- RabbitHole 57e9448 feat(eval): add pinned HotpotQA download, stratified sampler and corpus builder
+
+Remaining blockers: none
+
+Next recommended task: RabbitHole M4: HotpotQA CI job with cached download asserting oracle 100% (adapt oracle_check, which currently requires unanswerable and injection tasks), then the remaining equal-depth retrieval reporting (n_retrieved vs k). Open MINORs: CI installing from uv.lock or capping dev tools, Bogart's M4-grader-rules-patch.md to PLAN.md M4, M5 abstention without a score floor. Optional: Chad reviews the Markdown generator and HotpotQA loader 8ebdea8..57e9448.
+
 ## 2026-12-27 - agentic-research-platform - M4 (report-to-Markdown generator and committed oracle and heuristic reports)
 
 Work completed:
