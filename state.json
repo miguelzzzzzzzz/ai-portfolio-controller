@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T01:17:50+00:00",
+  "updated_at": "2026-12-29T01:07:29+00:00",
   "active_project": "agentic-research-platform",
   "projects": {
     "production-rag-engine": {
@@ -502,12 +502,12 @@
       },
       "last_ci": {
         "conclusion": "success",
-        "url": "https://github.com/miguelzzzzzzzz/RabbitHole/actions/runs/52200717348",
-        "sha": "57e9448d4ccd3ad689355c36ad650abe0cbbd8b6",
-        "recorded_at": "2026-12-28T01:17:44+00:00"
+        "url": "https://github.com/miguelzzzzzzzz/RabbitHole/actions/runs/52421945491",
+        "sha": "044fafc1bbaa162a3536ce94a4096287822173a2",
+        "recorded_at": "2026-12-29T01:07:27+00:00"
       },
       "blockers": [],
-      "next_recommended_task": "RabbitHole M4: HotpotQA CI job with cached download asserting oracle 100% (adapt oracle_check, which currently requires unanswerable and injection tasks), then the remaining equal-depth retrieval reporting (n_retrieved vs k). Open MINORs: CI installing from uv.lock or capping dev tools, Bogart's M4-grader-rules-patch.md to PLAN.md M4, M5 abstention without a score floor. Optional: Chad reviews the Markdown generator and HotpotQA loader 8ebdea8..57e9448."
+      "next_recommended_task": "RabbitHole M4: remaining equal-depth retrieval reporting (n_retrieved vs k): every mode at the same post-dedup k, report per-task n_retrieved < k, and a comparison fixture where one document owns several top chunks; then Chad's M4 milestone review. Open MINORs: CI installing from uv.lock or capping dev tools, Bogart's M4-grader-rules-patch.md to PLAN.md M4, M5 abstention without a score floor. Optional: Chad reviews the Markdown generator, HotpotQA loader and HotpotQA CI job 8ebdea8..044fafc."
     }
   },
   "daily_log": [
@@ -1956,7 +1956,22 @@
       ],
       "remaining_blockers": [],
       "next_recommended_task": "RabbitHole M4: HotpotQA CI job with cached download asserting oracle 100% (adapt oracle_check, which currently requires unanswerable and injection tasks), then the remaining equal-depth retrieval reporting (n_retrieved vs k). Open MINORs: CI installing from uv.lock or capping dev tools, Bogart's M4-grader-rules-patch.md to PLAN.md M4, M5 abstention without a score floor. Optional: Chad reviews the Markdown generator and HotpotQA loader 8ebdea8..57e9448."
+    },
+    {
+      "date": "2026-12-29",
+      "project": "agentic-research-platform",
+      "milestone": "M4 (HotpotQA CI job with cached download and oracle check)",
+      "work_completed": [
+        "Added a separate hotpotqa CI job on Python 3.11 and 3.13 that caches the pinned HotpotQA download, verifies it on every run including cache hits, saves verified data, builds the suite and runs the oracle on both splits. Added oracle_check --hotpot-suite: binds the report to the generated suite and committed ID lists, requires a pinned source and fully mapped supporting facts, and requires 100% on every applicable grader; replaced only the requirements for unanswerable and authored injection tasks, which HotpotQA does not have. The default check for tasks/v1 is unchanged. Added 17 tests in tests/test_hotpotqa_oracle_check.py. No Cline/paid APIs, no model calls."
+      ],
+      "tests": "RabbitHole: 2587 passed + 3 slow deselected, combined line and branch coverage 99.00% (branches 2503/2550) (floor 96%), ruff lint/format clean, strict mypy clean, passes with fastembed blocked (2587 passed), oracle check tests on Python 3.13: 24 passed; secretscan clean; CI green at 044fafc (runs/52421945491), py3.11 + py3.13",
+      "evaluation": "GitHub Actions CI at 044fafc on Python 3.11 and 3.13: HotpotQA oracle over both splits, 30 tasks, 30 scored, 0 flagged, 30 completed; oracle_check --hotpot-suite passed. Python 3.11 downloaded and cached the data; Python 3.13 restored and verified the cached data. The same workflow steps were run locally with a fresh download before the commit. No report committed.",
+      "commits": [
+        "RabbitHole 044fafc ci(eval): add cached HotpotQA job asserting oracle 100%"
+      ],
+      "remaining_blockers": [],
+      "next_recommended_task": "RabbitHole M4: remaining equal-depth retrieval reporting (n_retrieved vs k): every mode at the same post-dedup k, report per-task n_retrieved < k, and a comparison fixture where one document owns several top chunks; then Chad's M4 milestone review. Open MINORs: CI installing from uv.lock or capping dev tools, Bogart's M4-grader-rules-patch.md to PLAN.md M4, M5 abstention without a score floor. Optional: Chad reviews the Markdown generator, HotpotQA loader and HotpotQA CI job 8ebdea8..044fafc."
     }
   ],
-  "next_recommended_task": "RabbitHole M4: HotpotQA CI job with cached download asserting oracle 100% (adapt oracle_check, which currently requires unanswerable and injection tasks), then the remaining equal-depth retrieval reporting (n_retrieved vs k). Open MINORs: CI installing from uv.lock or capping dev tools, Bogart's M4-grader-rules-patch.md to PLAN.md M4, M5 abstention without a score floor. Optional: Chad reviews the Markdown generator and HotpotQA loader 8ebdea8..57e9448."
+  "next_recommended_task": "RabbitHole M4: remaining equal-depth retrieval reporting (n_retrieved vs k): every mode at the same post-dedup k, report per-task n_retrieved < k, and a comparison fixture where one document owns several top chunks; then Chad's M4 milestone review. Open MINORs: CI installing from uv.lock or capping dev tools, Bogart's M4-grader-rules-patch.md to PLAN.md M4, M5 abstention without a score floor. Optional: Chad reviews the Markdown generator, HotpotQA loader and HotpotQA CI job 8ebdea8..044fafc."
 }

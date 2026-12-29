@@ -2,6 +2,22 @@
 
 Generated from `state.json` by `scripts/update_state.py render-log`. Do not edit by hand.
 
+## 2026-12-29 - agentic-research-platform - M4 (HotpotQA CI job with cached download and oracle check)
+
+Work completed:
+- Added a separate hotpotqa CI job on Python 3.11 and 3.13 that caches the pinned HotpotQA download, verifies it on every run including cache hits, saves verified data, builds the suite and runs the oracle on both splits. Added oracle_check --hotpot-suite: binds the report to the generated suite and committed ID lists, requires a pinned source and fully mapped supporting facts, and requires 100% on every applicable grader; replaced only the requirements for unanswerable and authored injection tasks, which HotpotQA does not have. The default check for tasks/v1 is unchanged. Added 17 tests in tests/test_hotpotqa_oracle_check.py. No Cline/paid APIs, no model calls.
+
+Tests: RabbitHole: 2587 passed + 3 slow deselected, combined line and branch coverage 99.00% (branches 2503/2550) (floor 96%), ruff lint/format clean, strict mypy clean, passes with fastembed blocked (2587 passed), oracle check tests on Python 3.13: 24 passed; secretscan clean; CI green at 044fafc (runs/52421945491), py3.11 + py3.13
+
+Evaluation: GitHub Actions CI at 044fafc on Python 3.11 and 3.13: HotpotQA oracle over both splits, 30 tasks, 30 scored, 0 flagged, 30 completed; oracle_check --hotpot-suite passed. Python 3.11 downloaded and cached the data; Python 3.13 restored and verified the cached data. The same workflow steps were run locally with a fresh download before the commit. No report committed.
+
+Commits:
+- RabbitHole 044fafc ci(eval): add cached HotpotQA job asserting oracle 100%
+
+Remaining blockers: none
+
+Next recommended task: RabbitHole M4: remaining equal-depth retrieval reporting (n_retrieved vs k): every mode at the same post-dedup k, report per-task n_retrieved < k, and a comparison fixture where one document owns several top chunks; then Chad's M4 milestone review. Open MINORs: CI installing from uv.lock or capping dev tools, Bogart's M4-grader-rules-patch.md to PLAN.md M4, M5 abstention without a score floor. Optional: Chad reviews the Markdown generator, HotpotQA loader and HotpotQA CI job 8ebdea8..044fafc.
+
 ## 2026-12-28 - agentic-research-platform - M4 (HotpotQA loader: pinned download, stratified sampler and corpus builder)
 
 Work completed:
