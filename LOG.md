@@ -2,6 +2,23 @@
 
 Generated from `state.json` by `scripts/update_state.py render-log`. Do not edit by hand.
 
+## 2026-12-30 - agentic-research-platform - M4 (equal-depth retrieval reporting; implementation ready for milestone review)
+
+Work completed:
+- Added eval/retrieval.py and arp eval --search-k (default 5): every mode searches at the same k. After the timed run, successful searches are repeated, collapsed to unique documents, and expanded until k unique documents are found or the index is exhausted; agent observations are unchanged. Each scored task records effective budgets, n_retrieved, underfilled, document recall and reciprocal rank; the summary, CLI stderr and Markdown list tasks with n_retrieved < k. Markdown refuses comparisons across different retrieval settings or budgets and still renders older reports. Added 25 tests in tests/test_eval_retrieval.py, including a lexical and hybrid comparison of both modes where one document owns several top chunks. No Cline/paid APIs, no model calls.
+
+Tests: RabbitHole: 2612 passed + 3 slow deselected, combined line and branch coverage 99.02% (branches 2572/2620) (floor 96%), ruff lint/format clean, strict mypy clean, passes with fastembed blocked (2612 passed), tests/test_eval_retrieval.py on Python 3.13: 25 passed; secretscan clean; CI green at 608ce09 (runs/52652602826) and docs commit 3e72bc1 (runs/52653230694), py3.11 + py3.13 and both hotpotqa jobs
+
+Evaluation: Executed on the clean box checkout at 608ce09: arp eval --suite tasks/v1 --split all in oracle and heuristic modes (offline hashing index, lexical retrieval, k=5). Oracle: 26/26 scored and completed, 0 flagged; oracle_check passed. Heuristic: 26 scored, 0 flagged, 16 completed; same per-task completion as the 2026-12-27 reports. Retrieval at k=5: each mode searched in 20 tasks and made no search in 6. Underfilled tasks: oracle 0/20, heuristic 7/20 (lexical matches exhausted). Document recall@5 and reciprocal rank@5 were 1.0 for both modes over 17 searched tasks with gold documents. Markdown comparison rendered successfully. Reports not committed. GitHub Actions CI at 608ce09 on Python 3.11 and 3.13: tasks/v1 oracle 26/26 and HotpotQA oracle 30/30, oracle_check passed.
+
+Commits:
+- RabbitHole 608ce09 feat(eval): report equal-depth document retrieval and per-task shortfalls
+- RabbitHole 3e72bc1 docs: record equal-depth retrieval reporting and pending M4 review
+
+Remaining blockers: none
+
+Next recommended task: RabbitHole M4: Chad's M4 milestone review of 31ad8b1..608ce09 (all M4 work since M3 closure); close M4 only after that review, then start M5. Open MINORs: CI installing from uv.lock or capping dev tools, Bogart's M4-grader-rules-patch.md to PLAN.md M4, M5 abstention without a score floor.
+
 ## 2026-12-29 - agentic-research-platform - M4 (HotpotQA CI job with cached download and oracle check)
 
 Work completed:
