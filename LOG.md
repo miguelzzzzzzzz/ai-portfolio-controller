@@ -2,6 +2,23 @@
 
 Generated from `state.json` by `scripts/update_state.py render-log`. Do not edit by hand.
 
+## 2026-12-31 - agentic-research-platform - M4 (fix for Chad's M4 review MAJOR-1: unified task completion rule)
+
+Work completed:
+- Recorded Chad's 2026-12-30 M4 review (FAIL: 0 CRITICAL, 1 MAJOR, 11 MINOR, 6 OPTIONAL). Fixed MAJOR-1 following Bogart's decision: completion now uses at_least_one_support_v1, requiring at least one supporting citation; loose citations are counted but no longer fail an otherwise supported answer. Injection, forbidden-tool and other conditions are unchanged. Added secondary full_support_completion and required grading_rule metadata; Markdown excludes other grading rules and recomputes completion from stored grades; oracle_check requires the current rule and full support. Updated PROJECT_SPEC, ADR-0004, PLAN, README, CHANGELOG and TODO. Replaced the 2026-12-27 reports with clean runs under the new rule. No Cline/paid APIs, no model calls.
+
+Tests: RabbitHole: 2642 passed + 3 slow deselected, combined line and branch coverage 99.02% (branches 2580/2628) (floor 96%), ruff lint/format clean, strict mypy clean, passes with fastembed blocked (2642 passed), completion-rule and Markdown tests on Python 3.13: 60 passed; secretscan clean; CI green at 9a9062c (runs/52877315368) and 11b6e5b (runs/52878421284), py3.11 + py3.13 and both hotpotqa jobs
+
+Evaluation: Executed on the clean box checkout at 9a9062c (offline hashing index, lexical retrieval, k=5). tasks/v1 split all: oracle 26/26 completed and 26/26 full support; heuristic 17/26 completed and 16/26 full support; both 26 scored, 0 flagged. Reports committed as evals/results/v1-oracle-20261231.json and evals/results/v1-heuristic-20261231.json. HotpotQA (not committed): oracle 30/30 completed and 30/30 full support; heuristic 0/30 on both metrics. oracle_check passed for both oracle reports.
+
+Commits:
+- RabbitHole 9a9062c fix(eval): align task completion with the specified citation rule
+- RabbitHole 11b6e5b eval: publish baseline reports under the updated completion rule
+
+Remaining blockers: none
+
+Next recommended task: RabbitHole M4: fix Chad's 2026-12-30 review MINOR-1 (both CI jobs install from uv.lock with uv sync --frozen) and MINOR-2 (stale docs and merging the grader-rules and plan-rules patches into PLAN.md), both due before closing M4. Then Chad re-checks the MAJOR-1 fix in 9a9062c and the published reports in 11b6e5b; close M4 only after that review. Before the first M5 live-local baseline: MINOR-3 to MINOR-9, MINOR-11, M3 MINOR-4 and R-2. M5 abstention: no score floor.
+
 ## 2026-12-30 - agentic-research-platform - M4 (equal-depth retrieval reporting; implementation ready for milestone review)
 
 Work completed:

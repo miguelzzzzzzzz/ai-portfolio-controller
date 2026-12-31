@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T01:21:55+00:00",
+  "updated_at": "2026-12-31T01:31:07+00:00",
   "active_project": "agentic-research-platform",
   "projects": {
     "production-rag-engine": {
@@ -258,9 +258,9 @@
         }
       ],
       "review": {
-        "last_run": "2026-12-17",
+        "last_run": "2026-12-30",
         "passed": false,
-        "reviewer": "Chad (M1 re-check passed at 60e7ad9; M2 review at f36a6c4: 0 CRITICAL, 2 MAJOR, 7 MINOR, 7 OPTIONAL; M2 re-check passed at 1200762 on 2026-11-15 with 0 CRITICAL/MAJOR and new MINOR N-1; M3 review at 46771f7 on 2026-12-03: PASS, 0 CRITICAL, 0 MAJOR, 5 MINOR, 4 OPTIONAL; M3 closed); M4 spot-check of the citation grader b27c4c1 on 2026-12-15: 1 MAJOR (M4-MAJOR-1, citation tightness), fixed in 589e457 on 2026-12-16, re-checked and closed by Chad on 2026-12-16 with 2 MINOR (M4-MINOR-1 closing quotes/brackets, M4-MINOR-2 line breaks in the sentence-window rule), both fixed in 03c5e7c on 2026-12-17; Chad re-check of 589e457..ef5cc24 on 2026-12-17 closed M4-MINOR-1 and M4-MINOR-2 (lower-case continuation exception kept)",
+        "reviewer": "Chad (M1 re-check passed at 60e7ad9; M2 review at f36a6c4: 0 CRITICAL, 2 MAJOR, 7 MINOR, 7 OPTIONAL; M2 re-check passed at 1200762 on 2026-11-15 with 0 CRITICAL/MAJOR and new MINOR N-1; M3 review at 46771f7 on 2026-12-03: PASS, 0 CRITICAL, 0 MAJOR, 5 MINOR, 4 OPTIONAL; M3 closed); M4 spot-check of the citation grader b27c4c1 on 2026-12-15: 1 MAJOR (M4-MAJOR-1, citation tightness), fixed in 589e457 on 2026-12-16, re-checked and closed by Chad on 2026-12-16 with 2 MINOR (M4-MINOR-1 closing quotes/brackets, M4-MINOR-2 line breaks in the sentence-window rule), both fixed in 03c5e7c on 2026-12-17; Chad re-check of 589e457..ef5cc24 on 2026-12-17 closed M4-MINOR-1 and M4-MINOR-2 (lower-case continuation exception kept); M4 milestone review at 3e72bc1 on 2026-12-30: FAIL, 0 CRITICAL, 1 MAJOR, 11 MINOR, 6 OPTIONAL; MAJOR-1 fixed in 9a9062c on 2026-12-31, re-check pending",
         "findings": [
           {
             "severity": "MAJOR",
@@ -496,18 +496,91 @@
             "message": "M4 (Chad's review of a36a62b, 2026-12-25): README.md Evaluation still said the heuristic baseline was 'still to come'. Fixed 2026-12-26: the paragraph now describes arp eval --mode heuristic and HeuristicPolicy; the Markdown report generator and committed reports are still to come",
             "resolved": true,
             "resolved_in": "8ebdea8"
+          },
+          {
+            "severity": "MAJOR",
+            "id": "M4-2026-12-30-MAJOR-1",
+            "message": "M4: task completion in code was stricter than PROJECT_SPEC and not defined in README. Fixed by aligning code and docs to at_least_one_support_v1; awaiting Chad's re-check",
+            "resolved": false,
+            "fixed_in": "9a9062c"
+          },
+          {
+            "severity": "MINOR",
+            "id": "M4-2026-12-30-MINOR-1",
+            "message": "M4: both CI jobs install unpinned dependencies (before closing M4) (RabbitHole TODO.md)",
+            "resolved": false
+          },
+          {
+            "severity": "MINOR",
+            "id": "M4-2026-12-30-MINOR-2",
+            "message": "M4: stale status and plan docs; grader-rules patch not merged into PLAN.md (before closing M4) (RabbitHole TODO.md)",
+            "resolved": false
+          },
+          {
+            "severity": "MINOR",
+            "id": "M4-2026-12-30-MINOR-3",
+            "message": "M4: retrieval averages cover each mode's own searched tasks; scoring errors count as misses (RabbitHole TODO.md)",
+            "resolved": false
+          },
+          {
+            "severity": "MINOR",
+            "id": "M4-2026-12-30-MINOR-4",
+            "message": "M4: retrieval consistency check leaves several fields unchecked (RabbitHole TODO.md)",
+            "resolved": false
+          },
+          {
+            "severity": "MINOR",
+            "id": "M4-2026-12-30-MINOR-5",
+            "message": "M4: citation validity and groundedness can only be 1.0 through the runner (RabbitHole TODO.md)",
+            "resolved": false
+          },
+          {
+            "severity": "MINOR",
+            "id": "M4-2026-12-30-MINOR-6",
+            "message": "M4: Wilson intervals and abstain-everything baseline are missing and unscheduled (RabbitHole TODO.md)",
+            "resolved": false
+          },
+          {
+            "severity": "MINOR",
+            "id": "M4-2026-12-30-MINOR-7",
+            "message": "M4: two heuristic rules do not fit the domain-agnostic description (RabbitHole TODO.md)",
+            "resolved": false
+          },
+          {
+            "severity": "MINOR",
+            "id": "M4-2026-12-30-MINOR-8",
+            "message": "M4: gaps in tasks/v1: multi-hop shortcut, no forbidden tools, undetected second injection (RabbitHole TODO.md)",
+            "resolved": false
+          },
+          {
+            "severity": "MINOR",
+            "id": "M4-2026-12-30-MINOR-9",
+            "message": "M4: default step budgets come from the gold trajectory and are tight for M5 (RabbitHole TODO.md)",
+            "resolved": false
+          },
+          {
+            "severity": "MINOR",
+            "id": "M4-2026-12-30-MINOR-10",
+            "message": "M4: runner input handling (RabbitHole TODO.md)",
+            "resolved": false
+          },
+          {
+            "severity": "MINOR",
+            "id": "M4-2026-12-30-MINOR-11",
+            "message": "M4: reverse model_free mismatch is not caught (RabbitHole TODO.md)",
+            "resolved": false
           }
         ],
         "note": "Chad FAIL at c0a9f58 (0 CRITICAL, 2 MAJOR, 8 MINOR); fixes d3d74ca..60e7ad9; Chad re-check PASS at 60e7ad9 (0 CRITICAL, 0 MAJOR, 8 MINOR R-1..R-7, R-9; R-8 withdrawn). M1 closed 2026-11-08; MINORs tracked in RabbitHole TODO.md (4d5ec97). | M2 review at f36a6c4 (2026-11-14): 0 CRITICAL, 2 MAJOR, 7 MINOR, 7 OPTIONAL. MAJOR-1, MAJOR-2 and MINOR-4 fixed in 1200762 (2026-11-15), awaiting Chad's re-check; other M2 MINORs tracked in RabbitHole TODO.md. | M4 citation-grader spot-check (2026-12-15): M4-MAJOR-1 fixed in 589e457 (2026-12-16), re-checked and closed by Chad 2026-12-16 with M4-MINOR-1/2, fixed in 03c5e7c (2026-12-17). Chad re-checked 589e457..ef5cc24 on 2026-12-17 and closed M4-MINOR-1/2, keeping the lower-case continuation exception."
       },
       "last_ci": {
         "conclusion": "success",
-        "url": "https://github.com/miguelzzzzzzzz/RabbitHole/actions/runs/52653230694",
-        "sha": "3e72bc1024a8d936992a7412a4b8903a19c72e26",
-        "recorded_at": "2026-12-30T01:21:50+00:00"
+        "url": "https://github.com/miguelzzzzzzzz/RabbitHole/actions/runs/52878421284",
+        "sha": "11b6e5bfdd67ebbf76cfcd3d285f711a10a9fd00",
+        "recorded_at": "2026-12-31T01:31:07+00:00"
       },
       "blockers": [],
-      "next_recommended_task": "RabbitHole M4: Chad's M4 milestone review of 31ad8b1..608ce09 (all M4 work since M3 closure); close M4 only after that review, then start M5. Open MINORs: CI installing from uv.lock or capping dev tools, Bogart's M4-grader-rules-patch.md to PLAN.md M4, M5 abstention without a score floor."
+      "next_recommended_task": "RabbitHole M4: fix Chad's 2026-12-30 review MINOR-1 (both CI jobs install from uv.lock with uv sync --frozen) and MINOR-2 (stale docs and merging the grader-rules and plan-rules patches into PLAN.md), both due before closing M4. Then Chad re-checks the MAJOR-1 fix in 9a9062c and the published reports in 11b6e5b; close M4 only after that review. Before the first M5 live-local baseline: MINOR-3 to MINOR-9, MINOR-11, M3 MINOR-4 and R-2. M5 abstention: no score floor."
     }
   },
   "daily_log": [
@@ -1987,7 +2060,23 @@
       ],
       "remaining_blockers": [],
       "next_recommended_task": "RabbitHole M4: Chad's M4 milestone review of 31ad8b1..608ce09 (all M4 work since M3 closure); close M4 only after that review, then start M5. Open MINORs: CI installing from uv.lock or capping dev tools, Bogart's M4-grader-rules-patch.md to PLAN.md M4, M5 abstention without a score floor."
+    },
+    {
+      "date": "2026-12-31",
+      "project": "agentic-research-platform",
+      "milestone": "M4 (fix for Chad's M4 review MAJOR-1: unified task completion rule)",
+      "work_completed": [
+        "Recorded Chad's 2026-12-30 M4 review (FAIL: 0 CRITICAL, 1 MAJOR, 11 MINOR, 6 OPTIONAL). Fixed MAJOR-1 following Bogart's decision: completion now uses at_least_one_support_v1, requiring at least one supporting citation; loose citations are counted but no longer fail an otherwise supported answer. Injection, forbidden-tool and other conditions are unchanged. Added secondary full_support_completion and required grading_rule metadata; Markdown excludes other grading rules and recomputes completion from stored grades; oracle_check requires the current rule and full support. Updated PROJECT_SPEC, ADR-0004, PLAN, README, CHANGELOG and TODO. Replaced the 2026-12-27 reports with clean runs under the new rule. No Cline/paid APIs, no model calls."
+      ],
+      "tests": "RabbitHole: 2642 passed + 3 slow deselected, combined line and branch coverage 99.02% (branches 2580/2628) (floor 96%), ruff lint/format clean, strict mypy clean, passes with fastembed blocked (2642 passed), completion-rule and Markdown tests on Python 3.13: 60 passed; secretscan clean; CI green at 9a9062c (runs/52877315368) and 11b6e5b (runs/52878421284), py3.11 + py3.13 and both hotpotqa jobs",
+      "evaluation": "Executed on the clean box checkout at 9a9062c (offline hashing index, lexical retrieval, k=5). tasks/v1 split all: oracle 26/26 completed and 26/26 full support; heuristic 17/26 completed and 16/26 full support; both 26 scored, 0 flagged. Reports committed as evals/results/v1-oracle-20261231.json and evals/results/v1-heuristic-20261231.json. HotpotQA (not committed): oracle 30/30 completed and 30/30 full support; heuristic 0/30 on both metrics. oracle_check passed for both oracle reports.",
+      "commits": [
+        "RabbitHole 9a9062c fix(eval): align task completion with the specified citation rule",
+        "RabbitHole 11b6e5b eval: publish baseline reports under the updated completion rule"
+      ],
+      "remaining_blockers": [],
+      "next_recommended_task": "RabbitHole M4: fix Chad's 2026-12-30 review MINOR-1 (both CI jobs install from uv.lock with uv sync --frozen) and MINOR-2 (stale docs and merging the grader-rules and plan-rules patches into PLAN.md), both due before closing M4. Then Chad re-checks the MAJOR-1 fix in 9a9062c and the published reports in 11b6e5b; close M4 only after that review. Before the first M5 live-local baseline: MINOR-3 to MINOR-9, MINOR-11, M3 MINOR-4 and R-2. M5 abstention: no score floor."
     }
   ],
-  "next_recommended_task": "RabbitHole M4: Chad's M4 milestone review of 31ad8b1..608ce09 (all M4 work since M3 closure); close M4 only after that review, then start M5. Open MINORs: CI installing from uv.lock or capping dev tools, Bogart's M4-grader-rules-patch.md to PLAN.md M4, M5 abstention without a score floor."
+  "next_recommended_task": "RabbitHole M4: fix Chad's 2026-12-30 review MINOR-1 (both CI jobs install from uv.lock with uv sync --frozen) and MINOR-2 (stale docs and merging the grader-rules and plan-rules patches into PLAN.md), both due before closing M4. Then Chad re-checks the MAJOR-1 fix in 9a9062c and the published reports in 11b6e5b; close M4 only after that review. Before the first M5 live-local baseline: MINOR-3 to MINOR-9, MINOR-11, M3 MINOR-4 and R-2. M5 abstention: no score floor."
 }
