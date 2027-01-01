@@ -2,6 +2,22 @@
 
 Generated from `state.json` by `scripts/update_state.py render-log`. Do not edit by hand.
 
+## 2027-01-01 - agentic-research-platform - M4 (locked CI dependencies and documentation cleanup; ready for re-review)
+
+Work completed:
+- Fixed Chad's 2026-12-30 M4 review MINOR-1 and MINOR-2, the remaining items due before closing M4. Both CI jobs check the lock and install from uv.lock with uv sync --frozen (dev and hotpot extras), and run their steps through uv run. Refreshed stale status, plan, specification and docstring text, documented the fixture-text license, and merged the grader-rules and plan-rules patches into PLAN.md M4. Added runner-level tests for corpus-gate refusals. load_suite now also accepts string paths, making the documented call work without changing the suite hash or committed reports. No Cline/paid APIs, no model calls.
+
+Tests: RabbitHole: 2658 passed + 3 slow deselected, combined line and branch coverage 99.02% (branches 2580/2628) (floor 96%), ruff lint/format clean, strict mypy clean, passes with fastembed blocked (2658 passed), CI, runner, task, engine-pin and Markdown tests on Python 3.13: 192 passed; secretscan clean; CI green at daa8430 (runs/53067770177), py3.11 + py3.13 and both hotpotqa jobs
+
+Evaluation: GitHub Actions CI at daa8430: on Python 3.11, tasks/v1 oracle 26/26 scored and completed, 0 flagged; HotpotQA oracle 30/30 scored and completed, 0 flagged; oracle_check passed for both. Both Python versions and both HotpotQA jobs passed. Local HotpotQA oracle run in a fresh hotpot-only locked environment also passed oracle_check (30/30). No new report committed; existing 2026-12-31 reports remain valid.
+
+Commits:
+- RabbitHole daa8430 ci: install locked dependencies and refresh M4 evaluation docs
+
+Remaining blockers: none
+
+Next recommended task: RabbitHole M4: Chad re-checks 3e72bc1..daa8430, including the MAJOR-1 fix in 9a9062c, the published reports in 11b6e5b, and MINOR-1/MINOR-2 in daa8430; close M4 only after that review passes, then start M5. Before the first M5 live-local baseline: MINOR-3 to MINOR-9, MINOR-11, M3 MINOR-4 and R-2. MINOR-10 remains unscheduled. M5 abstention: no score floor.
+
 ## 2026-12-31 - agentic-research-platform - M4 (fix for Chad's M4 review MAJOR-1: unified task completion rule)
 
 Work completed:
