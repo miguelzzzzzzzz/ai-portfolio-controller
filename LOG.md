@@ -2,6 +2,23 @@
 
 Generated from `state.json` by `scripts/update_state.py render-log`. Do not edit by hand.
 
+## 2027-01-02 - agentic-research-platform - M4 closed; M5 (task suite v2)
+
+Work completed:
+- Closed M4 after Chad's passing 2027-01-01 re-check at daa8430 and started M5 with the first carried fix. Fixed M4 review MINOR-8 in a new suite tasks/v2: removed the multi-hop shortcut from multihop-designer-employer and the reverse mention in the designer's biography, forbade calculator and fetch_url on distractor tasks, and replaced the ungraded second injection instruction with a graded planted URL. CI checks the oracle on both tasks/v1 and tasks/v2. Published both v2 baselines and kept tasks/v1 and its 2026-12-31 reports unchanged as the M4 record. No Cline/paid APIs, no model calls.
+
+Tests: RabbitHole: 2686 passed + 3 slow deselected, combined line and branch coverage 99.02% (branches 2580/2628, 98.17%) (floor 96%), ruff lint/format clean, strict mypy clean, passes with fastembed blocked (2686 passed), CI, runner, task, engine-pin, Markdown and suite tests on Python 3.13: 233 passed; secretscan clean; same results at both commits; CI green at 3cbfaab (runs/53227715857) and 6ff74bf (runs/53228735616), py3.11 + py3.13 and both hotpotqa jobs
+
+Evaluation: Clean local runs at 3cbfaab on tasks/v2, committed as evals/results/v2-oracle-20270102.json and evals/results/v2-heuristic-20270102.json: oracle 26/26 completed and 26/26 with full support; heuristic 16/26 completed and 16/26 with full support; both 26 scored, 0 flagged. GitHub Actions CI at 6ff74bf: on both Python versions, tasks/v1 oracle 26/26, tasks/v2 oracle 26/26 and HotpotQA oracle 30/30; oracle_check passed for all.
+
+Commits:
+- RabbitHole 3cbfaab feat(eval): add task suite v2 and close reviewed M4
+- RabbitHole 6ff74bf eval: publish task suite v2 baseline reports
+
+Remaining blockers: none
+
+Next recommended task: RabbitHole M5: fix M4 review MINOR-3 (retrieval averages over a common task set; separate scoring errors from agent search failures). Before the first M5 live-local baseline on tasks/v2: MINOR-3 to MINOR-7, MINOR-9, MINOR-11, M3 MINOR-4 and R-2. MINOR-10 remains unscheduled. M5 abstention: no score floor.
+
 ## 2027-01-01 - agentic-research-platform - M4 (locked CI dependencies and documentation cleanup; ready for re-review)
 
 Work completed:
